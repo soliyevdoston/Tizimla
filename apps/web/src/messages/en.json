@@ -1,0 +1,176 @@
+{
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "studio": "Studio",
+    "journal": "Journal",
+    "contact": "Contact",
+    "cta": "Start a project"
+  },
+  "hero": {
+    "tag": "Accepting new projects",
+    "title_lead": "We build systems —",
+    "title_accent": "we solve problems.",
+    "subtitle": "Tizimla is an independent studio turning businesses and institutions into automated digital ecosystems.",
+    "cta_primary": "Our work",
+    "cta_secondary": "Start a conversation",
+    "marquee": ["For restaurants", "For shops", "For schools", "For startups", "For businesses"]
+  },
+  "stats": {
+    "projects": "Projects",
+    "clients": "Clients",
+    "years": "Years",
+    "support": "Support"
+  },
+  "manifesto": {
+    "eyebrow": "STUDIO",
+    "title": "A system is order. Order is freedom.",
+    "body": "We are not developers — we are systems thinkers. For every client we craft a bespoke ecosystem, focused on the question, not the code. We map the business flow, then turn it into something simple, dependable, and quietly beautiful."
+  },
+  "services": {
+    "eyebrow": "SERVICES",
+    "title": "Systems tailored to your domain",
+    "subtitle": "Every institution gets its own approach — our services aren't universal, they shape themselves to your need.",
+    "items": {
+      "restaurant": { "title": "Restaurant system", "description": "Orders, inventory, POS, menu — one interface." },
+      "shop":       { "title": "Retail automation", "description": "POS, stock, sales analytics, loyalty." },
+      "school":     { "title": "Education platform", "description": "Students, lessons, attendance, parent app." },
+      "mobile":     { "title": "Mobile apps", "description": "iOS and Android — native or cross-platform." },
+      "web":        { "title": "Web sites", "description": "Landing, e-commerce, corporate, portfolio." },
+      "erp":        { "title": "Custom ERP/CRM", "description": "A bespoke system for your business processes." }
+    }
+  },
+  "process": {
+    "eyebrow": "PROCESS",
+    "title": "A 5-step process",
+    "subtitle": "Transparent and exact — you know where things stand.",
+    "steps": [
+      { "n": "01", "title": "Discovery", "body": "Deep study of the problem and needs.", "time": "3–5 days" },
+      { "n": "02", "title": "Design", "body": "UX/UI prototype and visual direction.", "time": "7–14 days" },
+      { "n": "03", "title": "Build", "body": "Code, tests, integration, docs.", "time": "30–90 days" },
+      { "n": "04", "title": "Launch", "body": "Release and team training.", "time": "7–14 days" },
+      { "n": "05", "title": "Support", "body": "Continuous updates and technical care.", "time": "Ongoing" }
+    ]
+  },
+  "projects": {
+    "eyebrow": "WORK",
+    "title": "Systems we have built",
+    "subtitle": "Each one — its own story.",
+    "cta": "All work",
+    "list": [
+      { "slug": "oshxonapro", "title": "OshxonaPro", "category": "System", "year": "2025", "summary": "A digital kitchen ecosystem for a restaurant chain.", "tech": ["Next.js", "NestJS", "Postgres"] },
+      { "slug": "markethub", "title": "MarketHub", "category": "System", "year": "2025", "summary": "POS, inventory and loyalty across 12 branches.", "tech": ["Next.js", "Express", "Redis"] },
+      { "slug": "schoolboard", "title": "SchoolBoard", "category": "Platform", "year": "2024", "summary": "School management with a parent mobile app.", "tech": ["Next.js", "NestJS", "Flutter"] },
+      { "slug": "taxigo", "title": "TaxiGo", "category": "Mobile", "year": "2024", "summary": "A mobile app for a local taxi service.", "tech": ["Flutter", "NestJS", "WS"] }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "CLIENTS",
+    "title": "About our work",
+    "items": [
+      { "name": "Sardor Karimov", "role": "Toshkent Plov", "body": "Tizimla rebuilt our kitchen. Every order is digital now — no more errors." },
+      { "name": "Madina Yusupova", "role": "Bobolik", "body": "Sales grew 40% in three months. The POS is unusually easy to use." },
+      { "name": "Aziz Rahmonov", "role": "Future School", "body": "Parents and teachers love it. Attendance and grades — on a phone." },
+      { "name": "Dilshod Mirzayev", "role": "Tech startup", "body": "We shipped an MVP in six weeks. They give you code and business advice." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked",
+    "items": [
+      { "q": "How long does a project take?", "a": "From 1 to 6 months. MVP — 4–8 weeks." },
+      { "q": "How much does it cost?", "a": "Landing — from $500. Web — from $3,000. Mobile — from $5,000. ERP — from $10,000." },
+      { "q": "Do we get the source code?", "a": "Yes. After full payment, all code and docs are yours." },
+      { "q": "Do you sign an NDA?", "a": "Yes, for every project." },
+      { "q": "What about technical support?", "a": "3 months free, then a monthly retainer." },
+      { "q": "Do you work in other cities?", "a": "Yes. Beyond Tashkent — Samarkand, Bukhara, others — all online." }
+    ]
+  },
+  "cta_block": {
+    "eyebrow": "NEXT STEP",
+    "title": "Shall your project be next?",
+    "subtitle": "Free 30-minute consultation. We turn your idea into a plan.",
+    "primary": "Book a call",
+    "secondary": "Message on Telegram"
+  },
+  "contact": {
+    "eyebrow": "CONTACT",
+    "title": "Let's start a project",
+    "subtitle": "Leave your details — we reply within 1 business day.",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "projectType": "Project type",
+      "budget": "Budget",
+      "message": "About the project",
+      "consent": "I agree to the privacy policy",
+      "submit": "Send",
+      "submitting": "Sending...",
+      "success": "Thank you! We will contact you shortly.",
+      "error": "Something went wrong. Please try again."
+    },
+    "info": {
+      "email": "hello@tizimla.uz",
+      "phone": "+998 90 123 45 67",
+      "address": "Tashkent · Mirzo Ulug'bek",
+      "hours": "Mon–Thu · 09:00–18:00"
+    }
+  },
+  "chat": {
+    "title": "Tizim AI",
+    "online": "Online",
+    "placeholder": "Type a message...",
+    "greeting": "Hi! 👋 I'm Tizim AI — your Tizimla assistant. How can I help?",
+    "quick": ["About projects", "Pricing?", "Timeline?", "Contact"],
+    "open": "Need help?"
+  },
+  "cookies": {
+    "title": "This site uses cookies",
+    "body": "To improve your experience.",
+    "accept": "Accept all",
+    "essential": "Essential only"
+  },
+  "studio": {
+    "eyebrow": "STUDIO",
+    "title": "We are systems thinkers.",
+    "lead": "Tizimla is an independent digital studio. We start with the question, not the code.",
+    "story_title": "Our story",
+    "story_body": "Since we built a POS for a small kitchen back in 2021, we understood one thing: the problem isn't the software — it's the flow. From then on, every project starts by drawing the business flow, then turning it into a system.",
+    "values_title": "Our values",
+    "values": [
+      { "title": "Simplicity", "body": "A complex system is bad design. We always look for the simplest path." },
+      { "title": "Transparency", "body": "We hide nothing — price, process, struggles." },
+      { "title": "Continuity", "body": "Once a project ships, we are still right next to you." },
+      { "title": "Precision", "body": "An unconnected feature is an unshipped feature." }
+    ],
+    "team_title": "Team",
+    "team_subtitle": "Small, focused team. Every project — 3 to 5 people.",
+    "cta_title": "Shall we build a system together?"
+  },
+  "service_detail": {
+    "overview": "Overview",
+    "features_title": "What's included",
+    "tech_title": "Tech",
+    "price_from": "Starts at",
+    "duration": "Timeline",
+    "cta": "Book a consultation"
+  },
+  "project_detail": {
+    "back": "← All work",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "result": "Result",
+    "client": "Client",
+    "year": "Year",
+    "duration": "Duration",
+    "next": "Next project",
+    "cta": "Want something like this?"
+  },
+  "footer": {
+    "tagline": "We build systems, we solve problems.",
+    "developed": "Developed by Tizimla",
+    "rights": "All rights reserved"
+  }
+}
