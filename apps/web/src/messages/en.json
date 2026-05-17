@@ -168,6 +168,28 @@
     "next": "Next project",
     "cta": "Want something like this?"
   },
+  "journal": {
+    "eyebrow": "JOURNAL",
+    "title": "Stories, notes and experiments.",
+    "subtitle": "Work processes, technical notes and lessons we've learned.",
+    "all_posts": "All posts",
+    "read_more": "Read",
+    "min_read": "min read",
+    "categories": {
+      "all": "All",
+      "insights": "Insights",
+      "case-study": "Case study",
+      "tech": "Tech",
+      "news": "News"
+    },
+    "empty": "No posts yet.",
+    "coming_soon_title": "Coming soon",
+    "coming_soon_body": "First posts are being prepared. Write to us to stay informed.",
+    "coming_soon_cta": "Get in touch",
+    "back": "← Journal",
+    "published": "Published",
+    "share": "Share"
+  },
   "footer": {
     "tagline": "We build systems, we solve problems.",
     "developed": "Developed by Tizimla",

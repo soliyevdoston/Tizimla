@@ -1,13 +1,56 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale, getTranslations } from 'next-intl/server';
 import { ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { locales, type Locale } from '@/i18n';
 import { getProject, getProjects, getProjectSlugs } from '@/lib/projects-data';
+import { projectsApi } from '@/lib/api-client';
 
-export function generateStaticParams() {
-  const slugs = getProjectSlugs();
-  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
+const PALETTES = [
+  'from-flame/30 via-flame/10 to-transparent',
+  'from-sea/30 via-sea/10 to-transparent',
+  'from-flame-light/20 via-flame-deep/10 to-transparent',
+  'from-ink-base/15 via-ink-dim/10 to-transparent',
+];
+
+interface ApiProject {
+  slug: string;
+  title: string;
+  description: string;
+  content: string;
+  cover: string;
+  category: string;
+  year: number;
+  techStack: string[];
+  client: string | null;
+  duration: string | null;
+  featured: boolean;
+}
+
+async function getApiProject(slug: string, locale: string): Promise<ApiProject | null> {
+  try {
+    return await projectsApi.get(slug, locale as 'uz' | 'ru' | 'en') as unknown as ApiProject;
+  } catch {
+    return null;
+  }
+}
+
+async function getAllApiSlugs(): Promise<string[]> {
+  try {
+    const res = await projectsApi.list({ page: 1 }) as unknown as { items: { slug: string }[] };
+    return res?.items?.map((p) => p.slug) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export async function generateStaticParams() {
+  const localSlugs = getProjectSlugs();
+  let apiSlugs: string[] = [];
+  try { apiSlugs = await getAllApiSlugs(); } catch { /* noop */ }
+  const allSlugs = [...new Set([...localSlugs, ...apiSlugs])];
+  return locales.flatMap((locale) => allSlugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({
@@ -15,9 +58,11 @@ export async function generateMetadata({
 }: {
   params: { locale: string; slug: string };
 }) {
-  const project = getProject(slug, locale as Locale);
-  if (!project) return {};
-  return { title: project.title, description: project.summary };
+  const local = getProject(slug, locale as Locale);
+  if (local) return { title: local.title, description: local.summary };
+  const api = await getApiProject(slug, locale);
+  if (!api) return {};
+  return { title: api.title, description: api.description };
 }
 
 export default async function ProjectDetailPage({
@@ -26,119 +71,171 @@ export default async function ProjectDetailPage({
   params: { locale: string; slug: string };
 }) {
   unstable_setRequestLocale(locale);
-  const project = getProject(slug, locale as Locale);
-  if (!project) notFound();
-
   const t = await getTranslations('project_detail');
-  const all = getProjects(locale as Locale);
-  const idx = all.findIndex((p) => p.slug === slug);
-  const next = all[(idx + 1) % all.length] ?? all[0]!;
+
+  const local = getProject(slug, locale as Locale);
+
+  if (local) {
+    // Rich local data path (existing projects with structured content)
+    const all = getProjects(locale as Locale);
+    const idx = all.findIndex((p) => p.slug === slug);
+    const next = all[(idx + 1) % all.length] ?? all[0]!;
+
+    return (
+      <article>
+        <section className="container-wide pt-32 pb-12 md:pt-44">
+          <Link href={`/${locale}/work`} className="inline-flex items-center gap-2 text-[14px] text-ink-muted transition-colors hover:text-flame">
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            {t('back')}
+          </Link>
+          <div className="mt-10 flex flex-col gap-6">
+            <div className="flex items-center gap-3 text-[12px] uppercase tracking-wider text-ink-dim">
+              <span className="h-1.5 w-1.5 rounded-full bg-flame" />
+              <span>{local.category}</span>
+              <span className="opacity-50">·</span>
+              <span>{local.year}</span>
+            </div>
+            <h1 className="font-serif text-display text-ink-paper text-balance">{local.title}</h1>
+            <p className="max-w-2xl text-[20px] leading-relaxed text-ink-muted text-pretty">{local.summary}</p>
+          </div>
+        </section>
+
+        <section className="container-wide pb-16">
+          <div className={`relative aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${local.palette}`}>
+            <div className="absolute inset-0 grid-bg opacity-40" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-serif italic text-[clamp(80px,12vw,200px)] text-ink-paper">{local.title}</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="container-wide pb-20">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
+            <Meta label={t('client')} value={local.client} />
+            <Meta label={t('year')} value={local.year} />
+            <Meta label={t('duration')} value={local.duration} />
+            <Meta label="Stack" value={`${local.tech.length} tech`} />
+          </dl>
+        </section>
+
+        <section className="container-wide pb-20">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+            <Section title={t('challenge')} body={local.challenge} />
+            <Section title={t('solution')} body={local.solution} />
+          </div>
+        </section>
+
+        <section className="container-wide pb-20">
+          <h2 className="mb-10 font-serif text-h2 text-ink-paper">{t('result')}</h2>
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
+            {local.result.map((r) => (
+              <div key={r.label} className="flex flex-col gap-3 bg-bg-card p-10">
+                <span className="font-serif text-[clamp(48px,5vw,72px)] leading-none text-flame">{r.value}</span>
+                <span className="text-eyebrow uppercase text-ink-dim">{r.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="container-wide pb-24">
+          <h2 className="mb-6 font-serif text-h3 text-ink-paper">Tech stack</h2>
+          <div className="flex flex-wrap gap-2">
+            {local.tech.map((tech) => (
+              <span key={tech} className="rounded-full border border-line bg-bg-card px-4 py-2 font-mono text-[13px] text-ink-base">{tech}</span>
+            ))}
+          </div>
+        </section>
+
+        <section className="container-wide pb-32">
+          <div className="flex flex-col gap-12 rounded-3xl border border-line bg-bg-raised p-10 md:flex-row md:items-center md:justify-between md:p-16">
+            <div>
+              <span className="text-eyebrow uppercase text-ink-dim">{t('next')}</span>
+              <Link href={`/${locale}/work/${next.slug}`} className="group mt-3 flex items-center gap-4 font-serif text-h2 text-ink-paper hover:text-flame">
+                {next.title}
+                <ArrowUpRight className="h-7 w-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.5} />
+              </Link>
+            </div>
+            <Link href={`/${locale}/contact`} className="btn-flame group">
+              {t('cta')}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </section>
+      </article>
+    );
+  }
+
+  // API-only project path (projects added from admin, not in local data)
+  const api = await getApiProject(slug, locale);
+  if (!api) notFound();
+
+  const palette = PALETTES[0]!;
 
   return (
     <article>
-      {/* Hero */}
       <section className="container-wide pt-32 pb-12 md:pt-44">
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-2 text-[14px] text-ink-muted transition-colors hover:text-flame"
-        >
+        <Link href={`/${locale}/work`} className="inline-flex items-center gap-2 text-[14px] text-ink-muted transition-colors hover:text-flame">
           <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           {t('back')}
         </Link>
-
         <div className="mt-10 flex flex-col gap-6">
           <div className="flex items-center gap-3 text-[12px] uppercase tracking-wider text-ink-dim">
             <span className="h-1.5 w-1.5 rounded-full bg-flame" />
-            <span>{project.category}</span>
+            <span>{api.category}</span>
             <span className="opacity-50">·</span>
-            <span>{project.year}</span>
+            <span>{api.year}</span>
           </div>
-          <h1 className="font-serif text-display text-ink-paper text-balance">{project.title}</h1>
-          <p className="max-w-2xl text-[20px] leading-relaxed text-ink-muted text-pretty">
-            {project.summary}
-          </p>
+          <h1 className="font-serif text-display text-ink-paper text-balance">{api.title}</h1>
+          <p className="max-w-2xl text-[20px] leading-relaxed text-ink-muted text-pretty">{api.description}</p>
         </div>
       </section>
 
-      {/* Cover */}
       <section className="container-wide pb-16">
-        <div
-          className={`relative aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${project.palette}`}
-        >
-          <div className="absolute inset-0 grid-bg opacity-40" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-serif italic text-[clamp(80px,12vw,200px)] text-ink-paper">
-              {project.title}
-            </span>
-          </div>
+        <div className={`relative aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${palette}`}>
+          {api.cover && api.cover !== '/images/projects/placeholder.jpg' ? (
+            <Image src={api.cover} alt={api.title} fill className="object-cover" />
+          ) : (
+            <>
+              <div className="absolute inset-0 grid-bg opacity-40" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-serif italic text-[clamp(60px,10vw,160px)] text-ink-paper">{api.title}</span>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
-      {/* Meta strip */}
-      <section className="container-wide pb-20">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
-          <Meta label={t('client')} value={project.client} />
-          <Meta label={t('year')} value={project.year} />
-          <Meta label={t('duration')} value={project.duration} />
-          <Meta label="Stack" value={`${project.tech.length} tech`} />
-        </dl>
-      </section>
+      {(api.client || api.duration) && (
+        <section className="container-wide pb-20">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
+            {api.client && <Meta label={t('client')} value={api.client} />}
+            <Meta label={t('year')} value={String(api.year)} />
+            {api.duration && <Meta label={t('duration')} value={api.duration} />}
+            <Meta label="Stack" value={`${api.techStack.length} tech`} />
+          </dl>
+        </section>
+      )}
 
-      {/* Challenge / Solution */}
-      <section className="container-wide pb-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
-          <Section title={t('challenge')} body={project.challenge} />
-          <Section title={t('solution')} body={project.solution} />
-        </div>
-      </section>
+      {api.content && (
+        <section className="container-wide pb-20">
+          <div className="prose-editorial max-w-prose"
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(api.content) }}
+          />
+        </section>
+      )}
 
-      {/* Results */}
-      <section className="container-wide pb-20">
-        <h2 className="mb-10 font-serif text-h2 text-ink-paper">{t('result')}</h2>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
-          {project.result.map((r) => (
-            <div key={r.label} className="flex flex-col gap-3 bg-bg-card p-10">
-              <span className="font-serif text-[clamp(48px,5vw,72px)] leading-none text-flame">
-                {r.value}
-              </span>
-              <span className="text-eyebrow uppercase text-ink-dim">{r.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Tech */}
       <section className="container-wide pb-24">
         <h2 className="mb-6 font-serif text-h3 text-ink-paper">Tech stack</h2>
         <div className="flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-line bg-bg-card px-4 py-2 font-mono text-[13px] text-ink-base"
-            >
-              {t}
-            </span>
+          {api.techStack.map((tech) => (
+            <span key={tech} className="rounded-full border border-line bg-bg-card px-4 py-2 font-mono text-[13px] text-ink-base">{tech}</span>
           ))}
         </div>
       </section>
 
-      {/* Next + CTA */}
       <section className="container-wide pb-32">
-        <div className="flex flex-col gap-12 rounded-3xl border border-line bg-bg-raised p-10 md:flex-row md:items-center md:justify-between md:p-16">
-          <div>
-            <span className="text-eyebrow uppercase text-ink-dim">{t('next')}</span>
-            <Link
-              href={`/work/${next.slug}`}
-              className="group mt-3 flex items-center gap-4 font-serif text-h2 text-ink-paper hover:text-flame"
-            >
-              {next.title}
-              <ArrowUpRight
-                className="h-7 w-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                strokeWidth={1.5}
-              />
-            </Link>
-          </div>
-          <Link href="/contact" className="btn-flame group">
+        <div className="rounded-3xl border border-line bg-bg-raised p-10 md:p-16 text-center">
+          <Link href={`/${locale}/contact`} className="btn-flame group inline-flex">
             {t('cta')}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
@@ -146,6 +243,14 @@ export default async function ProjectDetailPage({
       </section>
     </article>
   );
+}
+
+function renderMarkdown(content: string) {
+  return content
+    .replace(/^## (.+)$/gm, '<h2 class="font-serif text-h2 italic text-ink-paper mt-12 mb-4">$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3 class="font-serif text-h3 italic text-ink-high mt-8 mb-3">$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink-paper">$1</strong>')
+    .replace(/\n\n/g, '</p><p class="text-ink-muted leading-relaxed text-[18px] my-4">');
 }
 
 function Meta({ label, value }: { label: string; value: string }) {

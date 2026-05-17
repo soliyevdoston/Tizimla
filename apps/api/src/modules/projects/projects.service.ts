@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Project } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { QueryProjectsDto } from './dto/query-projects.dto';
+import type { UpsertProjectDto } from './dto/upsert-project.dto';
 
 type Locale = 'uz' | 'ru' | 'en';
 
@@ -47,6 +48,39 @@ export class ProjectsService {
       data: { viewCount: { increment: 1 } },
     });
     return this.serialize(project, locale);
+  }
+
+  async adminList() {
+    return this.prisma.project.findMany({
+      orderBy: [{ year: 'desc' }, { createdAt: 'desc' }],
+      select: {
+        id: true,
+        slug: true,
+        title_uz: true,
+        category: true,
+        status: true,
+        published: true,
+        featured: true,
+        viewCount: true,
+        year: true,
+      },
+    });
+  }
+
+  async create(dto: UpsertProjectDto) {
+    return this.prisma.project.create({ data: dto as any });
+  }
+
+  async update(id: string, dto: Partial<UpsertProjectDto>) {
+    const project = await this.prisma.project.findUnique({ where: { id } });
+    if (!project) throw new NotFoundException(`Project not found: ${id}`);
+    return this.prisma.project.update({ where: { id }, data: dto as any });
+  }
+
+  async remove(id: string) {
+    const project = await this.prisma.project.findUnique({ where: { id } });
+    if (!project) throw new NotFoundException(`Project not found: ${id}`);
+    return this.prisma.project.delete({ where: { id } });
   }
 
   private serialize(p: Project, locale: Locale) {

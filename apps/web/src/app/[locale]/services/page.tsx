@@ -1,17 +1,56 @@
 import Link from 'next/link';
 import { unstable_setRequestLocale, getTranslations } from 'next-intl/server';
-import { ArrowUpRight, ChefHat, ShoppingBag, GraduationCap, Smartphone, Globe, Settings2 } from 'lucide-react';
-import { type Locale } from '@/i18n';
+import {
+  ArrowUpRight, ChefHat, ShoppingBag, GraduationCap,
+  Smartphone, Globe, Settings2, Wrench,
+} from 'lucide-react';
+import type { Locale } from '@/i18n';
 import { getServices } from '@/lib/services-data';
+import { apiClient } from '@/lib/api-client';
 
-const iconMap = {
+const ICON_MAP: Record<string, React.ElementType> = {
   restaurant: ChefHat,
   shop: ShoppingBag,
   school: GraduationCap,
   mobile: Smartphone,
   web: Globe,
   erp: Settings2,
-} as const;
+};
+
+interface ApiService {
+  slug: string;
+  icon: string;
+  title: string;
+  description: string;
+  features: string[];
+  priceFrom: number | null;
+}
+
+async function getServiceList(locale: string) {
+  try {
+    const items = await apiClient.get<unknown, ApiService[]>('/services', { params: { locale } });
+    if (Array.isArray(items) && items.length > 0) {
+      return items.map((s) => ({
+        slug: s.slug,
+        icon: s.icon,
+        title: s.title,
+        summary: s.description,
+        tech: (s.features as string[]).slice(0, 4),
+        fromApi: true,
+      }));
+    }
+  } catch {
+    // fall through
+  }
+  return getServices(locale as Locale).map((s) => ({
+    slug: s.slug,
+    icon: s.icon,
+    title: s.title,
+    summary: s.summary,
+    tech: s.tech.slice(0, 4),
+    fromApi: false,
+  }));
+}
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
   const t = await getTranslations({ locale, namespace: 'services' });
@@ -21,7 +60,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 export default async function ServicesPage({ params: { locale } }: { params: { locale: string } }) {
   unstable_setRequestLocale(locale);
   const t = await getTranslations('services');
-  const services = getServices(locale as Locale);
+  const services = await getServiceList(locale);
 
   return (
     <section className="container-wide pt-32 pb-28 md:pt-44 md:pb-40">
@@ -36,11 +75,11 @@ export default async function ServicesPage({ params: { locale } }: { params: { l
 
       <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
         {services.map((s) => {
-          const Icon = iconMap[s.icon];
+          const Icon = ICON_MAP[s.icon] ?? Wrench;
           return (
             <Link
               key={s.slug}
-              href={`/services/${s.slug}`}
+              href={`/${locale}/services/${s.slug}`}
               className="group relative flex flex-col gap-6 bg-bg-card p-8 transition-colors hover:bg-bg-elevated md:p-12"
             >
               <div className="flex items-start justify-between">
@@ -54,16 +93,11 @@ export default async function ServicesPage({ params: { locale } }: { params: { l
               </div>
               <div>
                 <h3 className="font-serif text-[32px] leading-tight text-ink-paper">{s.title}</h3>
-                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-muted text-pretty">
-                  {s.summary}
-                </p>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-muted text-pretty">{s.summary}</p>
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
-                {s.tech.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-line-subtle bg-bg px-3 py-1 font-mono text-[11px] text-ink-muted"
-                  >
+                {s.tech.map((tag) => (
+                  <span key={tag} className="rounded-full border border-line-subtle bg-bg px-3 py-1 font-mono text-[11px] text-ink-muted">
                     {tag}
                   </span>
                 ))}

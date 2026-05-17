@@ -44,3 +44,27 @@ export const adminApi = {
   updateLead: (id: string, body: { status?: string; notes?: string }) =>
     adminClient.patch<any, any>(`/admin/leads/${id}`, body),
 };
+
+export const adminServicesApi = {
+  list: () => adminClient.get<any, any>('/services/admin/all'),
+  create: (data: Record<string, unknown>) => adminClient.post<any, any>('/services', data),
+  update: (id: string, data: Record<string, unknown>) =>
+    adminClient.put<any, any>(`/services/${id}`, data),
+  delete: (id: string) => adminClient.delete<any, any>(`/services/${id}`),
+};
+
+export const adminProjectsApi = {
+  list: () => adminClient.get<any, any>('/projects/admin/all'),
+  create: (data: Record<string, unknown>) => adminClient.post<any, any>('/projects', data),
+  update: (id: string, data: Record<string, unknown>) =>
+    adminClient.put<any, any>(`/projects/${id}`, data),
+  delete: (id: string) => adminClient.delete<any, any>(`/projects/${id}`),
+};
+
+export const adminBlogApi = {
+  list: () => adminClient.get<any, any>('/blog/admin/all'),
+  create: (data: Record<string, unknown>) => adminClient.post<any, any>('/blog', data),
+  update: (id: string, data: Record<string, unknown>) =>
+    adminClient.put<any, any>(`/blog/${id}`, data),
+  delete: (id: string) => adminClient.delete<any, any>(`/blog/${id}`),
+};

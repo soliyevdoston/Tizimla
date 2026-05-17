@@ -1,8 +1,14 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  Controller, Get, Post, Put, Delete,
+  Param, Query, Body, UseGuards, HttpCode, HttpStatus,
+} from '@nestjs/common';
+import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../common/decorators/public.decorator';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { AdminGuard } from '../../common/guards/admin.guard';
 import { ServicesService } from './services.service';
+import { UpsertServiceDto } from './dto/upsert-service.dto';
 
 @ApiTags('services')
 @Controller({ path: 'services', version: '1' })
@@ -25,5 +31,34 @@ export class ServicesController {
     @Query('locale') locale: 'uz' | 'ru' | 'en' = 'uz',
   ) {
     return this.servicesService.findBySlug(slug, locale);
+  }
+
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  @ApiBearerAuth()
+  @Get('admin/all')
+  adminList() {
+    return this.servicesService.adminList();
+  }
+
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  @ApiBearerAuth()
+  @Post()
+  create(@Body() dto: UpsertServiceDto) {
+    return this.servicesService.create(dto);
+  }
+
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  @ApiBearerAuth()
+  @Put(':id')
+  update(@Param('id') id: string, @Body() dto: Partial<UpsertServiceDto>) {
+    return this.servicesService.update(id, dto);
+  }
+
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  @ApiBearerAuth()
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@Param('id') id: string) {
+    return this.servicesService.remove(id);
   }
 }

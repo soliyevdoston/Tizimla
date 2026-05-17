@@ -18,6 +18,7 @@ import { FaqsModule } from './modules/faqs/faqs.module';
 import { ContactModule } from './modules/contact/contact.module';
 import { LeadsModule } from './modules/leads/leads.module';
 import { ChatModule } from './modules/chat/chat.module';
+import { BlogModule } from './modules/blog/blog.module';
 
 @Module({
   imports: [
@@ -55,6 +56,7 @@ import { ChatModule } from './modules/chat/chat.module';
     ContactModule,
     LeadsModule,
     ChatModule,
+    BlogModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

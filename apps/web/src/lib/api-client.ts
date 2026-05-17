@@ -36,6 +36,13 @@ export const leadsApi = {
   create: (data: Record<string, unknown>) => apiClient.post('/leads', data),
 };
 
+export const blogApi = {
+  list: (params?: { category?: string; page?: number; limit?: number; locale?: string }) =>
+    apiClient.get('/blog', { params }),
+  get: (slug: string, locale: 'uz' | 'ru' | 'en' = 'uz') =>
+    apiClient.get(`/blog/${slug}`, { params: { locale } }),
+};
+
 type ChatHistoryEntry = { role: 'user' | 'assistant'; content: string };
 
 export const chatApi = {

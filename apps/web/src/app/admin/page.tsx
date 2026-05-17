@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowUpRight, FolderKanban, MessagesSquare, Users, Bot } from 'lucide-react';
+import { ArrowUpRight, FolderKanban, MessagesSquare, Users, Bot, BookOpen } from 'lucide-react';
 import { adminApi } from '@/lib/admin-client';
 
 type Stats = {
-  totals: { leads: number; projects: number; services: number; chatSessions: number };
+  totals: { leads: number; projects: number; services: number; chatSessions: number; blogPosts: number };
   leadsLast30: number;
   leadsByStatus: Record<string, number>;
 };
@@ -51,9 +51,9 @@ export default function AdminDashboard() {
   if (!stats) return null;
 
   const cards = [
-    { label: 'Leads', value: stats.totals.leads, icon: Users, sub: `+${stats.leadsLast30} 30d` },
-    { label: 'Projects', value: stats.totals.projects, icon: FolderKanban },
-    { label: 'Services', value: stats.totals.services, icon: ArrowUpRight },
+    { label: 'Leads', value: stats.totals.leads, icon: Users, sub: `+${stats.leadsLast30} 30d`, href: '/admin/leads' },
+    { label: 'Projects', value: stats.totals.projects, icon: FolderKanban, href: '/admin/projects' },
+    { label: 'Blog posts', value: stats.totals.blogPosts, icon: BookOpen, href: '/admin/blog' },
     { label: 'Chat sessions', value: stats.totals.chatSessions, icon: Bot },
   ];
 
@@ -67,18 +67,25 @@ export default function AdminDashboard() {
       </header>
 
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
-        {cards.map(({ label, value, icon: Icon, sub }) => (
-          <div key={label} className="flex flex-col gap-3 bg-bg-card p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-eyebrow uppercase text-ink-dim">{label}</span>
-              <Icon className="h-4 w-4 text-flame" strokeWidth={1.5} />
+        {cards.map(({ label, value, icon: Icon, sub, href }) => {
+          const inner = (
+            <div className="flex flex-col gap-3 bg-bg-card p-6 h-full transition-colors hover:bg-bg-elevated">
+              <div className="flex items-center justify-between">
+                <span className="text-eyebrow uppercase text-ink-dim">{label}</span>
+                <Icon className="h-4 w-4 text-flame" strokeWidth={1.5} />
+              </div>
+              <span className="font-serif text-[44px] leading-none text-ink-paper tabular-nums">
+                {value}
+              </span>
+              {sub && <span className="text-[12px] text-flame">{sub}</span>}
             </div>
-            <span className="font-serif text-[44px] leading-none text-ink-paper tabular-nums">
-              {value}
-            </span>
-            {sub && <span className="text-[12px] text-flame">{sub}</span>}
-          </div>
-        ))}
+          );
+          return href ? (
+            <Link key={label} href={href} className="block">{inner}</Link>
+          ) : (
+            <div key={label}>{inner}</div>
+          );
+        })}
       </div>
 
       <section className="mt-12 rounded-3xl border border-line bg-bg-raised p-8">

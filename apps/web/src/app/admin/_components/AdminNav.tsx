@@ -7,6 +7,9 @@ import { cn } from '@/lib/utils';
 const items = [
   { href: '/admin', label: 'Dashboard' },
   { href: '/admin/leads', label: 'Leads' },
+  { href: '/admin/projects', label: 'Projects' },
+  { href: '/admin/services', label: 'Services' },
+  { href: '/admin/blog', label: 'Blog' },
 ];
 
 export function AdminNav() {

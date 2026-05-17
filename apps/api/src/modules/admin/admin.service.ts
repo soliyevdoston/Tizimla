@@ -8,11 +8,12 @@ export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
 
   async stats() {
-    const [leads, projects, services, sessions, leadsByStatus] = await Promise.all([
+    const [leads, projects, services, sessions, blogPosts, leadsByStatus] = await Promise.all([
       this.prisma.lead.count(),
       this.prisma.project.count({ where: { published: true } }),
       this.prisma.service.count({ where: { published: true } }),
       this.prisma.chatSession.count(),
+      this.prisma.blogPost.count({ where: { published: true } }),
       this.prisma.lead.groupBy({ by: ['status'], _count: { _all: true } }),
     ]);
 
@@ -22,7 +23,7 @@ export class AdminService {
     const leadsLast30 = await this.prisma.lead.count({ where: { createdAt: { gte: since } } });
 
     return {
-      totals: { leads, projects, services, chatSessions: sessions },
+      totals: { leads, projects, services, chatSessions: sessions, blogPosts },
       leadsLast30,
       leadsByStatus: leadsByStatus.reduce<Record<string, number>>(
         (acc, l) => ({ ...acc, [l.status]: l._count._all }),

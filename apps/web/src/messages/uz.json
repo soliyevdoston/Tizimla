@@ -168,6 +168,28 @@
     "next": "Keyingi loyiha",
     "cta": "Sizga ham shunday narsa kerakmi?"
   },
+  "journal": {
+    "eyebrow": "JURNAL",
+    "title": "Hikoyalar, qaydlar va eksperimentlar.",
+    "subtitle": "Ish jarayonlari, texnik qaydlar va biz o'rgangan saboqlar.",
+    "all_posts": "Barcha maqolalar",
+    "read_more": "O'qish",
+    "min_read": "min o'qish",
+    "categories": {
+      "all": "Hammasi",
+      "insights": "Tahlil",
+      "case-study": "Keis",
+      "tech": "Texnologiya",
+      "news": "Yangilik"
+    },
+    "empty": "Hozircha maqolalar yo'q.",
+    "coming_soon_title": "Tez orada",
+    "coming_soon_body": "Birinchi maqolalar tayyorlanmoqda. Xabardor bo'lish uchun bizga yozing.",
+    "coming_soon_cta": "Bog'lanish",
+    "back": "← Jurnal",
+    "published": "Chop etildi",
+    "share": "Ulashish"
+  },
   "footer": {
     "tagline": "Sistema yaratamiz, muammolarni hal qilamiz.",
     "developed": "Developed by Tizimla",
