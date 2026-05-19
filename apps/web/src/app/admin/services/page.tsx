@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { adminServicesApi } from '@/lib/admin-client';
 import { cn } from '@/lib/utils';
 import { Trash2, ToggleLeft, ToggleRight, GripVertical, Plus, X, Check } from 'lucide-react';
@@ -56,7 +57,7 @@ export default function AdminServicesPage() {
     adminServicesApi
       .list()
       .then((res) => {
-        const items = res?.data ?? res ?? [];
+        const items = res ?? [];
         setServices(Array.isArray(items) ? items : []);
         setLoading(false);
       })
@@ -74,13 +75,14 @@ export default function AdminServicesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this service?')) return;
+    if (!window.confirm("Xizmatni o'chirishni tasdiqlaysizmi?")) return;
     setDeleting(id);
     try {
       await adminServicesApi.delete(id);
       setServices((prev) => prev.filter((s) => s.id !== id));
+      toast.success("Xizmat o'chirildi");
     } catch {
-      // noop
+      toast.error("O'chirib bo'lmadi");
     } finally {
       setDeleting(null);
     }
@@ -106,8 +108,10 @@ export default function AdminServicesPage() {
       setForm(EMPTY_FORM);
       setFeatureInput('');
       load();
-    } catch {
-      // noop
+      toast.success('Xizmat yaratildi');
+    } catch (err) {
+      const message = (err as { message?: string })?.message ?? 'Yaratib bo\'lmadi';
+      toast.error(message);
     } finally {
       setSaving(false);
     }
@@ -117,7 +121,7 @@ export default function AdminServicesPage() {
     <div className="mx-auto max-w-6xl">
       <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-serif text-h1 text-ink-paper">Services</h1>
+          <h1 className="font-serif text-h1 text-ink-paper">Xizmatlar</h1>
           <p className="mt-2 text-[15px] text-ink-muted">
             {services.length} ta xizmat · {services.filter((s) => s.published).length} ta faol
           </p>
@@ -199,10 +203,14 @@ export default function AdminServicesPage() {
       )}
 
       {loading ? (
-        <p className="text-ink-muted">Loading...</p>
+        <div className="space-y-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="h-16 skeleton rounded-2xl" />
+          ))}
+        </div>
       ) : services.length === 0 ? (
         <div className="rounded-3xl border border-line bg-bg-raised p-16 text-center">
-          <p className="font-serif text-h3 italic text-ink-paper">No services yet.</p>
+          <p className="font-serif text-h3 italic text-ink-paper">Hali xizmat yo'q</p>
         </div>
       ) : (
         <div className="overflow-hidden rounded-3xl border border-line bg-bg-card">

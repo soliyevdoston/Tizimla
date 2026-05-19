@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Toaster } from 'sonner';
 import { Analytics } from '@/components/shared/Analytics';
+import JsonLd from '@/components/seo/JsonLd';
 import '../styles/globals.css';
 
 const sans = Inter_Tight({
@@ -48,7 +50,46 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
+        <JsonLd data={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Tizimla',
+            url: 'https://tizimla.uz',
+            logo: 'https://tizimla.uz/og.png',
+            contactPoint: {
+              '@type': 'ContactPoint',
+              telephone: '+998-90-000-00-00',
+              contactType: 'customer support',
+              availableLanguage: ['uz', 'ru'],
+            },
+            sameAs: [],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Tizimla',
+            url: 'https://tizimla.uz',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: 'https://tizimla.uz/uz/journal?q={search_term_string}',
+              'query-input': 'required name=search_term_string',
+            },
+          },
+        ]} />
         {children}
+        <Toaster
+          position="bottom-right"
+          theme="dark"
+          toastOptions={{
+            style: {
+              background: '#22180F',
+              border: '1px solid #4A3A2A',
+              color: '#EDE2D0',
+              fontFamily: 'var(--font-sans)',
+            },
+          }}
+        />
         <Analytics />
       </body>
     </html>

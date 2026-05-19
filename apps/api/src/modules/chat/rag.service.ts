@@ -9,9 +9,9 @@ type KnowledgeDoc = {
 };
 
 /**
- * In-memory RAG store. Embeddings are computed on boot (when OpenAI is configured)
- * and queries select the top-K most relevant docs by cosine similarity.
- * For production scale, swap with Pinecone or pgvector — same surface area.
+ * Xotirada RAG do'koni. Embeddinglar boot paytida hisoblanadi (OpenAI sozlangan bo'lsa)
+ * va so'rovlar kosinusiy o'xshashlik bo'yicha eng mos top-K hujjatlarni tanlaydi.
+ * Production miqyosi uchun Pinecone yoki pgvectorga almashtirib qo'ying — interfeysi bir xil.
  */
 @Injectable()
 export class RagService implements OnModuleInit {
@@ -47,7 +47,7 @@ export class RagService implements OnModuleInit {
         .slice(0, topK)
         .map((x) => x.d);
     }
-    // Fallback — naive word overlap
+    // Zaxira variant — oddiy so'zlar mosligi
     const q = question.toLowerCase();
     return this.docs
       .map((d) => ({ d, score: overlap(q, `${d.title} ${d.text}`.toLowerCase()) }))

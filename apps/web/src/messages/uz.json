@@ -14,7 +14,13 @@
     "subtitle": "Tizimla — biznes va muassasalarni avtomatlashtirilgan raqamli ekotizimga aylantiruvchi mustaqil studiya.",
     "cta_primary": "Ishlarimiz",
     "cta_secondary": "Suhbat boshlash",
-    "marquee": ["Oshxonalar uchun", "Do'konlar uchun", "Maktablar uchun", "Startaplar uchun", "Bizneslar uchun"]
+    "marquee": [
+      "Oshxonalar uchun",
+      "Do'konlar uchun",
+      "Maktablar uchun",
+      "Startaplar uchun",
+      "Bizneslar uchun"
+    ]
   },
   "stats": {
     "projects": "Loyihalar",
@@ -32,12 +38,30 @@
     "title": "Sohaga moslashtirilgan tizimlar",
     "subtitle": "Har bir muassasa — alohida yondashuv. Xizmatlarimiz universal emas, sizning ehtiyojingizga moslashadi.",
     "items": {
-      "restaurant": { "title": "Oshxona tizimi", "description": "Buyurtma, ombor, kassa, menyu — bitta interfeysda." },
-      "shop":       { "title": "Do'kon avtomatlashtirish", "description": "POS, ombor, sotuv tahlili, sodiqlik dasturi." },
-      "school":     { "title": "Ta'lim platformasi", "description": "O'quvchi, dars, davomat, ota-ona ilovasi." },
-      "mobile":     { "title": "Mobil ilovalar", "description": "iOS va Android — native yoki cross-platform." },
-      "web":        { "title": "Veb saytlar", "description": "Landing, e-commerce, korporativ, portfolio." },
-      "erp":        { "title": "Maxsus ERP/CRM", "description": "Biznes jarayonlaringiz uchun maxsus tizim." }
+      "restaurant": {
+        "title": "Oshxona tizimi",
+        "description": "Buyurtma, ombor, kassa, menyu — bitta interfeysda."
+      },
+      "shop": {
+        "title": "Do'kon avtomatlashtirish",
+        "description": "POS, ombor, sotuv tahlili, sodiqlik dasturi."
+      },
+      "school": {
+        "title": "Ta'lim platformasi",
+        "description": "O'quvchi, dars, davomat, ota-ona ilovasi."
+      },
+      "mobile": {
+        "title": "Mobil ilovalar",
+        "description": "iOS va Android — native yoki cross-platform."
+      },
+      "web": {
+        "title": "Veb saytlar",
+        "description": "Tushiruv sahifasi, do'kon, korporativ, portfolio."
+      },
+      "erp": {
+        "title": "Maxsus ERP/CRM",
+        "description": "Biznes jarayonlaringiz uchun maxsus tizim."
+      }
     }
   },
   "process": {
@@ -45,11 +69,36 @@
     "title": "5 qadamli jarayonimiz",
     "subtitle": "Shaffof, aniq va siz har bosqichda xabardor.",
     "steps": [
-      { "n": "01", "title": "Tahlil", "body": "Muammo va ehtiyojni chuqur o'rganamiz.", "time": "3–5 kun" },
-      { "n": "02", "title": "Dizayn", "body": "UX/UI prototip va vizual yo'nalish.", "time": "7–14 kun" },
-      { "n": "03", "title": "Quramiz", "body": "Kod, test, integratsiya, hujjat.", "time": "30–90 kun" },
-      { "n": "04", "title": "Joriy qilamiz", "body": "Launch, jamoangizni o'rgatamiz.", "time": "7–14 kun" },
-      { "n": "05", "title": "Qo'llab-quvvatlash", "body": "Doimiy yangilanish va texnik yordam.", "time": "Doimiy" }
+      {
+        "n": "01",
+        "title": "Tahlil",
+        "body": "Muammo va ehtiyojni chuqur o'rganamiz.",
+        "time": "3–5 kun"
+      },
+      {
+        "n": "02",
+        "title": "Dizayn",
+        "body": "UX/UI prototip va vizual yo'nalish.",
+        "time": "7–14 kun"
+      },
+      {
+        "n": "03",
+        "title": "Quramiz",
+        "body": "Kod, test, integratsiya, hujjat.",
+        "time": "30–90 kun"
+      },
+      {
+        "n": "04",
+        "title": "Joriy qilamiz",
+        "body": "Ishga tushirish, jamoangizni o'rgatamiz.",
+        "time": "7–14 kun"
+      },
+      {
+        "n": "05",
+        "title": "Qo'llab-quvvatlash",
+        "body": "Doimiy yangilanish va texnik yordam.",
+        "time": "Doimiy"
+      }
     ]
   },
   "projects": {
@@ -58,32 +107,123 @@
     "subtitle": "Har biri — alohida hikoya.",
     "cta": "Barcha ishlar",
     "list": [
-      { "slug": "oshxonapro", "title": "OshxonaPro", "category": "Sistema", "year": "2025", "summary": "Restoran tarmog'i uchun raqamli oshxona ekotizimi.", "tech": ["Next.js", "NestJS", "Postgres"] },
-      { "slug": "markethub", "title": "MarketHub", "category": "Sistema", "year": "2025", "summary": "12 filial uchun POS, ombor va sodiqlik tizimi.", "tech": ["Next.js", "Express", "Redis"] },
-      { "slug": "schoolboard", "title": "SchoolBoard", "category": "Platforma", "year": "2024", "summary": "Maktab boshqaruvi va ota-ona mobil ilovasi.", "tech": ["Next.js", "NestJS", "Flutter"] },
-      { "slug": "taxigo", "title": "TaxiGo", "category": "Mobile", "year": "2024", "summary": "Mahalliy taksi xizmati uchun mobil ilova.", "tech": ["Flutter", "NestJS", "WS"] }
+      {
+        "slug": "osiyo-baliqxonasi",
+        "title": "Osiyo baliqxonasi",
+        "category": "Restoran",
+        "year": "2026",
+        "summary": "Farg'onadagi baliqxona uchun realtime restoran tizimi — rahbar, oshpaz, ofitsiant va mijoz panellari, hammasi o'z telefonida.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "WebSockets",
+          "QR"
+        ]
+      },
+      {
+        "slug": "oshxonapro",
+        "title": "OshxonaPro",
+        "category": "Sistema",
+        "year": "2025",
+        "summary": "Restoran tarmog'i uchun raqamli oshxona ekotizimi.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "Postgres"
+        ]
+      },
+      {
+        "slug": "markethub",
+        "title": "MarketHub",
+        "category": "Sistema",
+        "year": "2025",
+        "summary": "12 filial uchun POS, ombor va sodiqlik tizimi.",
+        "tech": [
+          "Next.js",
+          "Express",
+          "Redis"
+        ]
+      },
+      {
+        "slug": "schoolboard",
+        "title": "SchoolBoard",
+        "category": "Platforma",
+        "year": "2024",
+        "summary": "Maktab boshqaruvi va ota-ona mobil ilovasi.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "Flutter"
+        ]
+      },
+      {
+        "slug": "taxigo",
+        "title": "TaxiGo",
+        "category": "Mobil",
+        "year": "2024",
+        "summary": "Mahalliy taksi xizmati uchun mobil ilova.",
+        "tech": [
+          "Flutter",
+          "NestJS",
+          "WS"
+        ]
+      }
     ]
   },
   "testimonials": {
     "eyebrow": "MIJOZLAR",
     "title": "Bizning ishimiz haqida",
     "items": [
-      { "name": "Sardor Karimov", "role": "Toshkent Plov", "body": "Tizimla bizning oshxonamizni butunlay o'zgartirdi. Endi har bir buyurtma raqamli ko'rinishda va xatoliklar yo'q." },
-      { "name": "Madina Yusupova", "role": "Bobolik", "body": "Sotuvlarimiz 3 oy ichida 40% ga oshdi. POS tizimi shu darajada qulay." },
-      { "name": "Aziz Rahmonov", "role": "Future School", "body": "Ota-onalar ham, o'qituvchilar ham platformadan mamnun. Davomat va baholash juda oson." },
-      { "name": "Dilshod Mirzayev", "role": "Tech startup", "body": "MVP'ni 6 haftada ishga tushirdik. Nafaqat kod, balki biznes maslahat ham." }
+      {
+        "name": "Sardor Karimov",
+        "role": "Toshkent Plov",
+        "body": "Tizimla bizning oshxonamizni butunlay o'zgartirdi. Endi har bir buyurtma raqamli ko'rinishda va xatoliklar yo'q."
+      },
+      {
+        "name": "Madina Yusupova",
+        "role": "Bobolik",
+        "body": "Sotuvlarimiz 3 oy ichida 40% ga oshdi. POS tizimi shu darajada qulay."
+      },
+      {
+        "name": "Aziz Rahmonov",
+        "role": "Future School",
+        "body": "Ota-onalar ham, o'qituvchilar ham platformadan mamnun. Davomat va baholash juda oson."
+      },
+      {
+        "name": "Dilshod Mirzayev",
+        "role": "Tech startapi",
+        "body": "MVP'ni 6 haftada ishga tushirdik. Nafaqat kod, balki biznes maslahat ham."
+      }
     ]
   },
   "faq": {
     "eyebrow": "SAVOL-JAVOB",
     "title": "Tez-tez beriladigan savollar",
     "items": [
-      { "q": "Loyiha qancha vaqt ichida tayyor bo'ladi?", "a": "Murakkabligiga qarab 1 oydan 6 oygacha. MVP — 4–8 hafta." },
-      { "q": "Narxi qancha turadi?", "a": "Landing — $500 dan. Web ilova — $3,000 dan. Mobil — $5,000 dan. ERP — $10,000 dan." },
-      { "q": "Manba kodi menga beriladi?", "a": "Ha. To'liq to'lov amalga oshirilgandan keyin barcha kodlar va hujjatlar siznikidir." },
-      { "q": "NDA imzolaysizmi?", "a": "Albatta. Har bir loyihada NDA imzolaymiz." },
-      { "q": "Texnik yordam qancha vaqt?", "a": "3 oy bepul yordam, keyin oylik abonement." },
-      { "q": "Boshqa shaharlarda ishlay olasizmi?", "a": "Ha. Toshkentdan tashqari Samarqand, Buxoro va boshqa shaharlardagi mijozlar bilan onlayn ishlaymiz." }
+      {
+        "q": "Loyiha qancha vaqt ichida tayyor bo'ladi?",
+        "a": "Murakkabligiga qarab 1 oydan 6 oygacha. MVP — 4–8 hafta."
+      },
+      {
+        "q": "Narxi qancha turadi?",
+        "a": "Tushiruv sahifasi — $500 dan. Web ilova — $3,000 dan. Mobil ilova — $5,000 dan. ERP — $10,000 dan."
+      },
+      {
+        "q": "Manba kodi menga beriladi?",
+        "a": "Ha. To'liq to'lov amalga oshirilgandan keyin barcha kodlar va hujjatlar siznikidir."
+      },
+      {
+        "q": "NDA imzolaysizmi?",
+        "a": "Albatta. Har bir loyihada NDA imzolaymiz."
+      },
+      {
+        "q": "Texnik yordam qancha vaqt?",
+        "a": "3 oy bepul yordam, keyin oylik abonement."
+      },
+      {
+        "q": "Boshqa shaharlarda ishlay olasizmi?",
+        "a": "Ha. Toshkentdan tashqari Samarqand, Buxoro va boshqa shaharlardagi mijozlar bilan onlayn ishlaymiz."
+      }
     ]
   },
   "cta_block": {
@@ -123,7 +263,12 @@
     "online": "Onlayn",
     "placeholder": "Xabar yozing...",
     "greeting": "Assalomu alaykum! 👋 Men Tizim AI — Tizimla yordamchisiman. Sizga qanday yordam beraman?",
-    "quick": ["Loyihalar haqida", "Narxlar?", "Vaqt?", "Bog'lanish"],
+    "quick": [
+      "Loyihalar haqida",
+      "Narxlar?",
+      "Vaqt?",
+      "Bog'lanish"
+    ],
     "open": "Yordam kerakmi?"
   },
   "cookies": {
@@ -140,10 +285,22 @@
     "story_body": "2021-yilda kichik bir oshxonaga POS tizim qurib bergan paytimizdan boshlab — biz bir narsani tushundik: muammo dasturda emas, balki oqimda. O'shandan beri har bir loyihada — biz birinchi navbatda biznes oqimini chizamiz, keyin tizimga aylantiramiz.",
     "values_title": "Qadriyatlarimiz",
     "values": [
-      { "title": "Soddalik", "body": "Murakkab tizim — yomon dizayn. Biz har joyda eng oddiy yo'lni izlaymiz." },
-      { "title": "Shaffoflik", "body": "Sizdan hech narsa yashirmaymiz — narx, jarayon, qiyinchiliklar." },
-      { "title": "Davomiylik", "body": "Loyihani topshirgandan keyin ham yoningizdamiz." },
-      { "title": "Aniqlik", "body": "Bog'lanmagan funksiya — qo'shilmagan funksiya." }
+      {
+        "title": "Soddalik",
+        "body": "Murakkab tizim — yomon dizayn. Biz har joyda eng oddiy yo'lni izlaymiz."
+      },
+      {
+        "title": "Shaffoflik",
+        "body": "Sizdan hech narsa yashirmaymiz — narx, jarayon, qiyinchiliklar."
+      },
+      {
+        "title": "Davomiylik",
+        "body": "Loyihani topshirgandan keyin ham yoningizdamiz."
+      },
+      {
+        "title": "Aniqlik",
+        "body": "Bog'lanmagan funksiya — qo'shilmagan funksiya."
+      }
     ],
     "team_title": "Jamoa",
     "team_subtitle": "Kichik, fokuslangan jamoa. Har bir loyiha — 3-5 kishi.",
@@ -192,7 +349,88 @@
   },
   "footer": {
     "tagline": "Sistema yaratamiz, muammolarni hal qilamiz.",
-    "developed": "Developed by Tizimla",
-    "rights": "Barcha huquqlar himoyalangan"
+    "developed": "Tizimla tomonidan ishlab chiqildi",
+    "rights": "Barcha huquqlar himoyalangan",
+    "sections": {
+      "studio": "STUDIYA",
+      "services": "XIZMATLAR",
+      "contact": "ALOQA"
+    },
+    "links": {
+      "about": "Biz haqimizda",
+      "work": "Ishlarimiz",
+      "journal": "Jurnal",
+      "careers": "Vakansiyalar",
+      "restaurant": "Restoran",
+      "shop": "Do'kon",
+      "school": "Ta'lim",
+      "erp": "ERP / CRM",
+      "privacy": "Maxfiylik",
+      "terms": "Shartlar"
+    },
+    "address": "Toshkent · Mirzo Ulug'bek",
+    "hours": "Du–Ju · 09:00–18:00"
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "updated": "Yangilangan",
+    "intro": "Tizimla biz mijozlarimizning maxfiyligini va ma'lumotlarini himoya qilishni jiddiy qabul qilamiz. Ushbu siyosat saytdan foydalanganingizda qanday ma'lumotlarni to'plashimiz, qanday ishlatishimiz va qaysi huquqlaringiz borligini tushuntiradi.",
+    "sections": {
+      "collect": {
+        "title": "Qanday ma'lumotlarni to'playmiz",
+        "body": "Aloqa formasi orqali yuborgan ma'lumotlar (ism, telefon, email, kompaniya, xabar matni); chat orqali yozgan xabarlaringiz va kontaktingiz; saytga tashrif paytida texnik ma'lumotlar (IP, brauzer turi, sahifa ko'rishlar — anonim shaklda Plausible orqali)."
+      },
+      "use": {
+        "title": "Ma'lumotlardan qanday foydalanamiz",
+        "body": "Sizning so'rovingizga javob berish, takliflar tayyorlash, xizmat ko'rsatish va yangiliklarni yuborish (faqat siz obuna bo'lsangiz). Ma'lumotlaringizni hech qachon uchinchi shaxslarga sotmaymiz."
+      },
+      "store": {
+        "title": "Ma'lumotlarni saqlash",
+        "body": "Mijoz ma'lumotlari shifrlangan PostgreSQL bazasida saqlanadi (Cloudflare R2 + himoyalangan server). Lead ma'lumotlari 3 yil davomida, chat sessiyalari 1 yil davomida saqlanadi, undan keyin avtomatik tarzda o'chiriladi."
+      },
+      "cookies": {
+        "title": "Cookie va analitika",
+        "body": "Plausible Analytics orqali anonim foydalanish statistikasini yig'amiz — bu cookie ishlatmaydi va shaxsiy ma'lumotlarni saqlamaydi. Faqat agar siz roziligingizni bersangiz, til afzalligi va admin sessiyasi uchun cookie ishlatamiz."
+      },
+      "rights": {
+        "title": "Sizning huquqlaringiz",
+        "body": "Siz har qachon o'z ma'lumotlaringizni ko'rish, tahrirlash yoki butunlay o'chirishni so'rashingiz mumkin. Buning uchun privacy@tizimla.uz manziliga yozing — 7 ish kuni ichida javob beramiz."
+      },
+      "contact": {
+        "title": "Bog'lanish",
+        "body": "Ma'lumotlar himoyasi haqida savollaringiz bo'lsa: privacy@tizimla.uz yoki +998 90 123 45 67."
+      }
+    }
+  },
+  "terms": {
+    "title": "Foydalanish shartlari",
+    "updated": "Yangilangan",
+    "intro": "Tizimla saytidan foydalanish quyidagi shartlarga rozilik bildirishingizni anglatadi. Iltimos, e'tibor bilan o'qing.",
+    "sections": {
+      "services": {
+        "title": "Xizmatlarimiz",
+        "body": "Tizimla mustaqil studiya — biz veb-saytlar, mobil ilovalar, ERP/CRM tizimlari va boshqa raqamli yechimlarni ishlab chiqamiz. Sayt orqali siz biz bilan bog'lanishingiz va loyiha tafsilotlarini muhokama qilishingiz mumkin."
+      },
+      "use": {
+        "title": "Saytdan foydalanish",
+        "body": "Saytdagi kontent (matnlar, rasmlar, dizayn) Tizimlaning intellektual mulki hisoblanadi. Yozma ruxsatsiz nusxa ko'chirish, tarqatish yoki tijoriy maqsadlarda ishlatish taqiqlanadi."
+      },
+      "submit": {
+        "title": "Forma orqali so'rovlar",
+        "body": "Aloqa formasi yoki chat orqali yuborilgan ma'lumotlar maslahat va taklif tayyorlash maqsadida ishlatiladi. Bizning javobimiz shartnoma yoki yuridik majburiyat emas — rasmiy hamkorlik faqat alohida yozma kelishuv orqali boshlanadi."
+      },
+      "liability": {
+        "title": "Javobgarlik chekloviga",
+        "body": "Sayt 'as is' (mavjud holatda) taqdim etiladi. Texnik nosozliklar, kontentdagi xatolar yoki bilvosita zararlar uchun Tizimla javobgar emas, qonun chegarasidagi to'liq imkoniyatlar doirasida."
+      },
+      "changes": {
+        "title": "Shartlarning o'zgarishi",
+        "body": "Ushbu shartlarni vaqti-vaqti bilan yangilab turamiz. Muhim o'zgarishlar yuqorida sana bilan ko'rsatiladi. Saytdan davom etgan foydalanishingiz yangi shartlarga roziligingizni bildiradi."
+      },
+      "jurisdiction": {
+        "title": "Yurisdiksiya",
+        "body": "Ushbu shartlar O'zbekiston Respublikasi qonunchiligi bilan boshqariladi. Bahslar Toshkent sudlarida hal etiladi."
+      }
+    }
   }
 }

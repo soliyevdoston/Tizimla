@@ -14,7 +14,13 @@
     "subtitle": "Tizimla is an independent studio turning businesses and institutions into automated digital ecosystems.",
     "cta_primary": "Our work",
     "cta_secondary": "Start a conversation",
-    "marquee": ["For restaurants", "For shops", "For schools", "For startups", "For businesses"]
+    "marquee": [
+      "For restaurants",
+      "For shops",
+      "For schools",
+      "For startups",
+      "For businesses"
+    ]
   },
   "stats": {
     "projects": "Projects",
@@ -32,12 +38,30 @@
     "title": "Systems tailored to your domain",
     "subtitle": "Every institution gets its own approach — our services aren't universal, they shape themselves to your need.",
     "items": {
-      "restaurant": { "title": "Restaurant system", "description": "Orders, inventory, POS, menu — one interface." },
-      "shop":       { "title": "Retail automation", "description": "POS, stock, sales analytics, loyalty." },
-      "school":     { "title": "Education platform", "description": "Students, lessons, attendance, parent app." },
-      "mobile":     { "title": "Mobile apps", "description": "iOS and Android — native or cross-platform." },
-      "web":        { "title": "Web sites", "description": "Landing, e-commerce, corporate, portfolio." },
-      "erp":        { "title": "Custom ERP/CRM", "description": "A bespoke system for your business processes." }
+      "restaurant": {
+        "title": "Restaurant system",
+        "description": "Orders, inventory, POS, menu — one interface."
+      },
+      "shop": {
+        "title": "Retail automation",
+        "description": "POS, stock, sales analytics, loyalty."
+      },
+      "school": {
+        "title": "Education platform",
+        "description": "Students, lessons, attendance, parent app."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "description": "iOS and Android — native or cross-platform."
+      },
+      "web": {
+        "title": "Web sites",
+        "description": "Landing, e-commerce, corporate, portfolio."
+      },
+      "erp": {
+        "title": "Custom ERP/CRM",
+        "description": "A bespoke system for your business processes."
+      }
     }
   },
   "process": {
@@ -45,11 +69,36 @@
     "title": "A 5-step process",
     "subtitle": "Transparent and exact — you know where things stand.",
     "steps": [
-      { "n": "01", "title": "Discovery", "body": "Deep study of the problem and needs.", "time": "3–5 days" },
-      { "n": "02", "title": "Design", "body": "UX/UI prototype and visual direction.", "time": "7–14 days" },
-      { "n": "03", "title": "Build", "body": "Code, tests, integration, docs.", "time": "30–90 days" },
-      { "n": "04", "title": "Launch", "body": "Release and team training.", "time": "7–14 days" },
-      { "n": "05", "title": "Support", "body": "Continuous updates and technical care.", "time": "Ongoing" }
+      {
+        "n": "01",
+        "title": "Discovery",
+        "body": "Deep study of the problem and needs.",
+        "time": "3–5 days"
+      },
+      {
+        "n": "02",
+        "title": "Design",
+        "body": "UX/UI prototype and visual direction.",
+        "time": "7–14 days"
+      },
+      {
+        "n": "03",
+        "title": "Build",
+        "body": "Code, tests, integration, docs.",
+        "time": "30–90 days"
+      },
+      {
+        "n": "04",
+        "title": "Launch",
+        "body": "Release and team training.",
+        "time": "7–14 days"
+      },
+      {
+        "n": "05",
+        "title": "Support",
+        "body": "Continuous updates and technical care.",
+        "time": "Ongoing"
+      }
     ]
   },
   "projects": {
@@ -58,32 +107,123 @@
     "subtitle": "Each one — its own story.",
     "cta": "All work",
     "list": [
-      { "slug": "oshxonapro", "title": "OshxonaPro", "category": "System", "year": "2025", "summary": "A digital kitchen ecosystem for a restaurant chain.", "tech": ["Next.js", "NestJS", "Postgres"] },
-      { "slug": "markethub", "title": "MarketHub", "category": "System", "year": "2025", "summary": "POS, inventory and loyalty across 12 branches.", "tech": ["Next.js", "Express", "Redis"] },
-      { "slug": "schoolboard", "title": "SchoolBoard", "category": "Platform", "year": "2024", "summary": "School management with a parent mobile app.", "tech": ["Next.js", "NestJS", "Flutter"] },
-      { "slug": "taxigo", "title": "TaxiGo", "category": "Mobile", "year": "2024", "summary": "A mobile app for a local taxi service.", "tech": ["Flutter", "NestJS", "WS"] }
+      {
+        "slug": "osiyo-baliqxonasi",
+        "title": "Osiyo Fish House",
+        "category": "Restaurant",
+        "year": "2026",
+        "summary": "A real-time restaurant system for a fish house in Fergana — manager, chef, waiter and customer panels, all on personal phones.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "WebSockets",
+          "QR"
+        ]
+      },
+      {
+        "slug": "oshxonapro",
+        "title": "OshxonaPro",
+        "category": "System",
+        "year": "2025",
+        "summary": "A digital kitchen ecosystem for a restaurant chain.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "Postgres"
+        ]
+      },
+      {
+        "slug": "markethub",
+        "title": "MarketHub",
+        "category": "System",
+        "year": "2025",
+        "summary": "POS, inventory and loyalty across 12 branches.",
+        "tech": [
+          "Next.js",
+          "Express",
+          "Redis"
+        ]
+      },
+      {
+        "slug": "schoolboard",
+        "title": "SchoolBoard",
+        "category": "Platform",
+        "year": "2024",
+        "summary": "School management with a parent mobile app.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "Flutter"
+        ]
+      },
+      {
+        "slug": "taxigo",
+        "title": "TaxiGo",
+        "category": "Mobile",
+        "year": "2024",
+        "summary": "A mobile app for a local taxi service.",
+        "tech": [
+          "Flutter",
+          "NestJS",
+          "WS"
+        ]
+      }
     ]
   },
   "testimonials": {
     "eyebrow": "CLIENTS",
     "title": "About our work",
     "items": [
-      { "name": "Sardor Karimov", "role": "Toshkent Plov", "body": "Tizimla rebuilt our kitchen. Every order is digital now — no more errors." },
-      { "name": "Madina Yusupova", "role": "Bobolik", "body": "Sales grew 40% in three months. The POS is unusually easy to use." },
-      { "name": "Aziz Rahmonov", "role": "Future School", "body": "Parents and teachers love it. Attendance and grades — on a phone." },
-      { "name": "Dilshod Mirzayev", "role": "Tech startup", "body": "We shipped an MVP in six weeks. They give you code and business advice." }
+      {
+        "name": "Sardor Karimov",
+        "role": "Toshkent Plov",
+        "body": "Tizimla rebuilt our kitchen. Every order is digital now — no more errors."
+      },
+      {
+        "name": "Madina Yusupova",
+        "role": "Bobolik",
+        "body": "Sales grew 40% in three months. The POS is unusually easy to use."
+      },
+      {
+        "name": "Aziz Rahmonov",
+        "role": "Future School",
+        "body": "Parents and teachers love it. Attendance and grades — on a phone."
+      },
+      {
+        "name": "Dilshod Mirzayev",
+        "role": "Tech startup",
+        "body": "We shipped an MVP in six weeks. They give you code and business advice."
+      }
     ]
   },
   "faq": {
     "eyebrow": "FAQ",
     "title": "Frequently asked",
     "items": [
-      { "q": "How long does a project take?", "a": "From 1 to 6 months. MVP — 4–8 weeks." },
-      { "q": "How much does it cost?", "a": "Landing — from $500. Web — from $3,000. Mobile — from $5,000. ERP — from $10,000." },
-      { "q": "Do we get the source code?", "a": "Yes. After full payment, all code and docs are yours." },
-      { "q": "Do you sign an NDA?", "a": "Yes, for every project." },
-      { "q": "What about technical support?", "a": "3 months free, then a monthly retainer." },
-      { "q": "Do you work in other cities?", "a": "Yes. Beyond Tashkent — Samarkand, Bukhara, others — all online." }
+      {
+        "q": "How long does a project take?",
+        "a": "From 1 to 6 months. MVP — 4–8 weeks."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Landing — from $500. Web — from $3,000. Mobile — from $5,000. ERP — from $10,000."
+      },
+      {
+        "q": "Do we get the source code?",
+        "a": "Yes. After full payment, all code and docs are yours."
+      },
+      {
+        "q": "Do you sign an NDA?",
+        "a": "Yes, for every project."
+      },
+      {
+        "q": "What about technical support?",
+        "a": "3 months free, then a monthly retainer."
+      },
+      {
+        "q": "Do you work in other cities?",
+        "a": "Yes. Beyond Tashkent — Samarkand, Bukhara, others — all online."
+      }
     ]
   },
   "cta_block": {
@@ -123,7 +263,12 @@
     "online": "Online",
     "placeholder": "Type a message...",
     "greeting": "Hi! 👋 I'm Tizim AI — your Tizimla assistant. How can I help?",
-    "quick": ["About projects", "Pricing?", "Timeline?", "Contact"],
+    "quick": [
+      "About projects",
+      "Pricing?",
+      "Timeline?",
+      "Contact"
+    ],
     "open": "Need help?"
   },
   "cookies": {
@@ -140,10 +285,22 @@
     "story_body": "Since we built a POS for a small kitchen back in 2021, we understood one thing: the problem isn't the software — it's the flow. From then on, every project starts by drawing the business flow, then turning it into a system.",
     "values_title": "Our values",
     "values": [
-      { "title": "Simplicity", "body": "A complex system is bad design. We always look for the simplest path." },
-      { "title": "Transparency", "body": "We hide nothing — price, process, struggles." },
-      { "title": "Continuity", "body": "Once a project ships, we are still right next to you." },
-      { "title": "Precision", "body": "An unconnected feature is an unshipped feature." }
+      {
+        "title": "Simplicity",
+        "body": "A complex system is bad design. We always look for the simplest path."
+      },
+      {
+        "title": "Transparency",
+        "body": "We hide nothing — price, process, struggles."
+      },
+      {
+        "title": "Continuity",
+        "body": "Once a project ships, we are still right next to you."
+      },
+      {
+        "title": "Precision",
+        "body": "An unconnected feature is an unshipped feature."
+      }
     ],
     "team_title": "Team",
     "team_subtitle": "Small, focused team. Every project — 3 to 5 people.",
@@ -193,6 +350,87 @@
   "footer": {
     "tagline": "We build systems, we solve problems.",
     "developed": "Developed by Tizimla",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "sections": {
+      "studio": "STUDIO",
+      "services": "SERVICES",
+      "contact": "CONTACT"
+    },
+    "links": {
+      "about": "About",
+      "work": "Work",
+      "journal": "Journal",
+      "careers": "Careers",
+      "restaurant": "Restaurant",
+      "shop": "Retail",
+      "school": "Education",
+      "erp": "ERP / CRM",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "address": "Tashkent · Mirzo Ulugbek",
+    "hours": "Mon–Fri · 09:00–18:00"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Updated",
+    "intro": "Tizimla takes the privacy and security of our clients' data seriously. This policy explains what data we collect when you use the site, how we use it, and what rights you have.",
+    "sections": {
+      "collect": {
+        "title": "What we collect",
+        "body": "Contact form submissions (name, phone, email, company, message); chat messages and contacts; technical data on visit (IP, browser, page views — anonymous via Plausible)."
+      },
+      "use": {
+        "title": "How we use it",
+        "body": "To respond to your request, prepare proposals, provide services, and send updates (only if you subscribe). We never sell your data to third parties."
+      },
+      "store": {
+        "title": "Data storage",
+        "body": "Client data is stored in an encrypted PostgreSQL database (Cloudflare R2 + secured server). Leads are kept for 3 years, chat sessions for 1 year, then automatically deleted."
+      },
+      "cookies": {
+        "title": "Cookies and analytics",
+        "body": "We collect anonymous usage stats via Plausible Analytics — no cookies, no personal data. Cookies are used only with your consent for locale preference and admin sessions."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "You can request to view, edit, or fully delete your data at any time. Email privacy@tizimla.uz — we respond within 7 business days."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Data protection questions: privacy@tizimla.uz or +998 90 123 45 67."
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "Updated",
+    "intro": "Using the Tizimla site means agreeing to these terms. Please read carefully.",
+    "sections": {
+      "services": {
+        "title": "Our services",
+        "body": "Tizimla is an independent studio. We build websites, mobile apps, ERP/CRM systems, and other digital solutions. Through the site you can reach us and discuss project details."
+      },
+      "use": {
+        "title": "Site usage",
+        "body": "Content on the site (text, images, design) is Tizimla's intellectual property. Copying, distribution, or commercial use without written permission is prohibited."
+      },
+      "submit": {
+        "title": "Form submissions",
+        "body": "Data sent via form or chat is used for consultation and proposal preparation. Our response is not a contract or legal obligation — formal cooperation begins only with a separate written agreement."
+      },
+      "liability": {
+        "title": "Limitation of liability",
+        "body": "The site is provided 'as is'. Tizimla is not liable for technical failures, content errors, or indirect damages — to the fullest extent permitted by law."
+      },
+      "changes": {
+        "title": "Terms changes",
+        "body": "We update these terms periodically. Material changes are noted with the date above. Continued use of the site means acceptance of the new terms."
+      },
+      "jurisdiction": {
+        "title": "Jurisdiction",
+        "body": "These terms are governed by the laws of the Republic of Uzbekistan. Disputes are resolved in Tashkent courts."
+      }
+    }
   }
 }

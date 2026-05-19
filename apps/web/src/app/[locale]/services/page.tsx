@@ -40,7 +40,7 @@ async function getServiceList(locale: string) {
       }));
     }
   } catch {
-    // fall through
+    // lokal ma'lumotlarga o'tish
   }
   return getServices(locale as Locale).map((s) => ({
     slug: s.slug,

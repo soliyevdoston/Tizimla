@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale, getTranslations } from 'next-intl/server';
 import { ArrowLeft, Clock } from 'lucide-react';
 import { blogApi } from '@/lib/api-client';
+import JsonLd from '@/components/seo/JsonLd';
 
 interface PostDetail {
   id: string;
@@ -36,13 +37,29 @@ export async function generateMetadata({
 }) {
   const post = await getPost(slug, locale);
   if (!post) return {};
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://tizimla.uz';
+  // Dinamik OG: cover bor bo'lsa uni ishlatamiz; aks holda — brendlangan og endpoint
+  const ogImage = post.cover
+    ? post.cover
+    : `${appUrl}/og?eyebrow=${encodeURIComponent(`JOURNAL · ${post.readingTime} min`)}&title=${encodeURIComponent(post.title)}&subtitle=${encodeURIComponent(post.excerpt ?? '')}`;
+
   return {
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: [post.cover],
+      type: 'article',
+      publishedTime: post.publishedAt,
+      authors: [post.author],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
     },
   };
 }
@@ -78,9 +95,33 @@ export default async function JournalPostPage({
 
   const bodyHtml = `<p class="text-ink-base leading-relaxed text-[17px] my-4">${renderMarkdown(post.content)}</p>`;
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://tizimla.uz';
+
   return (
     <article className="container-tight pt-32 pb-28 md:pt-44 md:pb-40">
-      {/* Back link */}
+      <JsonLd data={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Tizimla', item: appUrl },
+            { '@type': 'ListItem', position: 2, name: 'Journal', item: `${appUrl}/${locale}/journal` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: `${appUrl}/${locale}/journal/${post.slug}` },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          image: post.cover,
+          author: { '@type': 'Organization', name: post.author },
+          publisher: { '@type': 'Organization', name: 'Tizimla', url: appUrl },
+          datePublished: post.publishedAt,
+          mainEntityOfPage: `${appUrl}/${locale}/journal/${post.slug}`,
+        },
+      ]} />
+      {/* Orqaga havola */}
       <Link
         href={`/${locale}/journal`}
         className="inline-flex items-center gap-2 text-[14px] text-ink-muted hover:text-ink-paper transition-colors mb-10"
@@ -89,7 +130,7 @@ export default async function JournalPostPage({
         {t('back')}
       </Link>
 
-      {/* Hero */}
+      {/* Bosh qism */}
       <header className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <span className="rounded-full bg-bg-raised px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-ink-muted border border-line">
@@ -120,7 +161,7 @@ export default async function JournalPostPage({
         </div>
       </header>
 
-      {/* Cover image */}
+      {/* Asosiy rasm */}
       <div className="relative aspect-[21/9] w-full overflow-hidden rounded-2xl bg-bg-surface mb-14">
         <Image
           src={post.cover}
@@ -131,13 +172,13 @@ export default async function JournalPostPage({
         />
       </div>
 
-      {/* Body */}
+      {/* Matn */}
       <div
         className="prose-editorial max-w-none"
         dangerouslySetInnerHTML={{ __html: bodyHtml }}
       />
 
-      {/* Footer */}
+      {/* Quyi qism */}
       <footer className="mt-16 pt-8 border-t border-line flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="text-[14px] text-ink-dim">
           <span className="mr-2">{t('published')}:</span>

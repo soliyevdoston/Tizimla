@@ -19,7 +19,7 @@ export class ContactService {
     if (!dto.consent) {
       throw new BadRequestException('Roziligingiz kerak');
     }
-    // TODO: verify turnstileToken with Cloudflare
+    // TODO: turnstileToken'ni Cloudflare orqali tekshirish
 
     const lead = await this.prisma.lead.create({
       data: {
@@ -36,9 +36,13 @@ export class ContactService {
       },
     });
 
+    await this.prisma.leadEvent.create({
+      data: { leadId: lead.id, type: 'CREATED', toValue: 'CONTACT_FORM' },
+    });
+
     this.logger.log(`Contact form lead: ${lead.id}`);
 
-    // Fire-and-forget — must not block the response
+    // Yuborib tashlab keting — javobni bloklamasligi kerak
     void this.telegram.notifyManagerOfLead(lead);
     if (dto.email) void this.email.sendLeadThankYou(dto.email, dto.name);
 

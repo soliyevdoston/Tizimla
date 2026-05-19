@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { z } from 'zod';
 import { ArrowRight, Check, AlertCircle } from 'lucide-react';
 import { contactApi } from '@/lib/api-client';
+import { track } from '@/lib/track';
 import { cn } from '@/lib/utils';
 
 const schema = z.object({
@@ -40,6 +41,10 @@ export function ContactForm() {
     try {
       await contactApi.submit(data);
       setState('success');
+      track('Lead Submitted', {
+        projectType: data.projectType ?? 'unknown',
+        budget: data.budget ?? 'unknown',
+      });
       reset();
     } catch {
       setState('error');
@@ -92,13 +97,13 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Field label={t('projectType') + ' *'} error={errors.projectType?.message}>
           <select {...register('projectType')} className={inputCls(!!errors.projectType)}>
-            <option value="web">Web</option>
-            <option value="mobile">Mobile</option>
-            <option value="restaurant">Restaurant</option>
-            <option value="shop">Shop</option>
-            <option value="school">Education</option>
+            <option value="web">Veb-sayt</option>
+            <option value="mobile">Mobil ilova</option>
+            <option value="restaurant">Restoran/Oshxona</option>
+            <option value="shop">Do'kon</option>
+            <option value="school">Ta'lim</option>
             <option value="erp">ERP / CRM</option>
-            <option value="other">Other</option>
+            <option value="other">Boshqa</option>
           </select>
         </Field>
         <Field label={t('budget') + ' *'} error={errors.budget?.message}>

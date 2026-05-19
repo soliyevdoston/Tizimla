@@ -96,7 +96,11 @@ export class ChatService {
       },
     });
 
-    // Link the chat session to the lead
+    await this.prisma.leadEvent.create({
+      data: { leadId: lead.id, type: 'CREATED', toValue: 'CHAT' },
+    });
+
+    // Chat sessiyasini leadga bog'lash
     await this.prisma.chatSession
       .update({
         where: { sessionId: dto.sessionId },
@@ -124,7 +128,7 @@ export class ChatService {
         create: { sessionId: dto.sessionId, messages, locale },
       });
     } catch (err) {
-      // Non-fatal — chat works even if DB is down
+      // Halokatli emas — DB ishlamasa ham chat ishlayveradi
       this.logger.warn(`Chat session persist failed: ${(err as Error).message}`);
     }
   }

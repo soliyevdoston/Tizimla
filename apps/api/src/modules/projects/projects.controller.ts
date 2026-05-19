@@ -14,6 +14,7 @@ import {
 import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../common/decorators/public.decorator';
+import { CacheControl } from '../../common/decorators/cache-control.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { ProjectsService } from './projects.service';
@@ -27,6 +28,7 @@ export class ProjectsController {
 
   @Public()
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @CacheControl(300)
   @Get()
   @ApiOperation({ summary: 'List published projects' })
   findAll(@Query() query: QueryProjectsDto) {
@@ -34,6 +36,7 @@ export class ProjectsController {
   }
 
   @Public()
+  @CacheControl(600)
   @Get(':slug')
   @ApiOperation({ summary: 'Get project by slug' })
   findOne(

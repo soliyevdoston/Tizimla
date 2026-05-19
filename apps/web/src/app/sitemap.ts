@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { locales } from '@/i18n';
 import { getProjectSlugs } from '@/lib/projects-data';
 import { getServiceSlugs } from '@/lib/services-data';
-import { blogApi } from '@/lib/api-client';
+import { blogApi, projectsApi } from '@/lib/api-client';
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://tizimla.uz';
 
@@ -15,8 +15,17 @@ async function getBlogSlugs(): Promise<string[]> {
   }
 }
 
+async function getApiProjectSlugs(): Promise<string[]> {
+  try {
+    const data = await projectsApi.list({ page: 1 }) as unknown as { items: { slug: string }[] };
+    return data.items.map((p) => p.slug);
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ['', '/work', '/services', '/studio', '/contact', '/journal'];
+  const staticPaths = ['', '/work', '/services', '/studio', '/contact', '/journal', '/privacy', '/terms'];
 
   const urlFor = (locale: string, path: string) =>
     locale === 'uz' ? `${SITE}${path}` : `${SITE}/${locale}${path}`;
@@ -35,8 +44,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  const apiProjectSlugs = await getApiProjectSlugs();
+  const allProjectSlugs = Array.from(new Set([...getProjectSlugs(), ...apiProjectSlugs]));
+
   const projectUrls = locales.flatMap((locale) =>
-    getProjectSlugs().map((slug) => ({
+    allProjectSlugs.map((slug) => ({
       url: urlFor(locale, `/work/${slug}`),
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,

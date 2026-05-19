@@ -13,10 +13,10 @@ export default async function StudioPage({ params: { locale } }: { params: { loc
   const values = t.raw('values') as Array<{ title: string; body: string }>;
 
   const team = [
-    { name: 'Sardor K.', role: 'Founder · Systems' },
-    { name: 'Madina Y.', role: 'Design Lead' },
-    { name: 'Aziz R.', role: 'Backend Engineer' },
-    { name: 'Dilshod M.', role: 'Mobile Engineer' },
+    { name: 'Sardor K.', role: 'Asoschi · Sistemashunos' },
+    { name: 'Madina Y.', role: 'Dizayn yetakchisi' },
+    { name: 'Aziz R.', role: 'Backend muhandisi' },
+    { name: 'Dilshod M.', role: 'Mobil muhandis' },
   ];
 
   return (

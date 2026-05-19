@@ -3,32 +3,40 @@
 @tailwind utilities;
 
 :root {
-  /* CSS variables (Tailwind ham bularni o'qiydi) */
-  --bg: #100E0B;
-  --bg-raised: #14110D;
-  --bg-surface: #1A1510;
-  --bg-card: #1B1712;
-  --bg-elevated: #221D17;
-  --bg-hover: #2B2520;
+  /* CSS variables — Espresso + Cognac iliq palitrasi.
+     Vintage erkak klubi, eski usta-hunarmand, ho'l charm va viski.
+     Iliq chuqurlik — qiyin ammo iliq, jiddiy ammo dadil. */
 
-  --line-subtle: #221D17;
-  --line: #3D362E;
-  --line-strong: #5A4F3F;
-  --line-muted: #5F5749;
+  /* Fon — espresso oilasi (chuqur iliq qora) */
+  --bg: #0F0907;
+  --bg-raised: #16100C;
+  --bg-surface: #1C1410;
+  --bg-card: #22180F;
+  --bg-elevated: #2D2118;
+  --bg-hover: #382B1F;
 
-  --ink-dim: #8D8170;
-  --ink-muted: #A19686;
-  --ink-base: #C4B591;
-  --ink: #D8CCB0;
-  --ink-high: #E8DFC8;
-  --ink-paper: #ECE5D3;
-  --ink-bright: #F2EAD6;
+  /* Chiziqlar — iliq jigarrang */
+  --line-subtle: #22180F;
+  --line: #4A3A2A;
+  --line-strong: #6B5740;
+  --line-muted: #7A6447;
 
-  --flame: #FF5A35;
-  --flame-light: #FF8666;
-  --flame-deep: #D43F1D;
+  /* Matn — iliq parchment cream */
+  --ink-dim: #8E7E64;
+  --ink-muted: #A8957A;
+  --ink-base: #C8B391;
+  --ink: #D8C5A0;
+  --ink-high: #E5D5B6;
+  --ink-paper: #EDE2D0;
+  --ink-bright: #F2E8D6;
 
-  --sea: #2D5470;
+  /* Asosiy aksent — cognac (aged copper, whisky) */
+  --flame: #A56A3A;
+  --flame-light: #C9885A;
+  --flame-deep: #7A4D2A;
+
+  /* Ikkilamchi — chuqur mox yashili (cognac bilan komplement) */
+  --sea: #4A5443;
 }
 
 @layer base {
@@ -102,13 +110,21 @@
   }
 
   .btn-flame {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-flame px-7 py-3.5 text-[15px] font-medium text-bg transition-all duration-300;
-    @apply hover:-translate-y-0.5 hover:shadow-flame active:translate-y-0 active:scale-[0.98];
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-flame px-7 py-3.5 text-[15px] font-medium text-bg transition-all duration-300;
+    @apply hover:-translate-y-0.5 hover:shadow-flame hover:brightness-110 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-flame::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
+  }
+  .btn-flame:hover::after {
+    @apply opacity-100;
   }
 
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-transparent px-7 py-3.5 text-[15px] font-medium text-ink-paper transition-all duration-300;
-    @apply hover:border-flame hover:bg-bg-surface;
+    @apply hover:-translate-y-0.5 hover:border-flame hover:bg-bg-surface;
   }
 
   .card-editorial {
@@ -130,6 +146,15 @@
   .admin-input {
     @apply w-full rounded-xl border border-line bg-bg px-4 py-2.5 text-[14px] text-ink-paper placeholder:text-ink-dim outline-none transition-colors;
     @apply focus:border-flame/50 focus:ring-1 focus:ring-flame/20;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 

@@ -1,10 +1,8 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import { unstable_setRequestLocale, getTranslations } from 'next-intl/server';
-import { ArrowUpRight } from 'lucide-react';
 import { projectsApi } from '@/lib/api-client';
 import { getProjects } from '@/lib/projects-data';
 import type { Locale } from '@/i18n';
+import WorkGrid from './_components/WorkGrid';
 
 const PALETTES = [
   'from-flame/30 via-flame/10 to-transparent',
@@ -32,7 +30,7 @@ interface ApiResponse {
 
 async function getProjectList(locale: string) {
   try {
-    const res = await projectsApi.list({ locale, page: 1 }) as unknown as ApiResponse;
+    const res = await projectsApi.list({ locale: locale as Locale, page: 1 }) as unknown as ApiResponse;
     const items = res?.items ?? [];
     if (items.length > 0) {
       return items.map((p, i) => ({
@@ -48,7 +46,7 @@ async function getProjectList(locale: string) {
       }));
     }
   } catch {
-    // fall through to local data
+    // lokal ma'lumotlarga o'tish
   }
   return getProjects(locale as Locale).map((p, i) => ({
     ...p,
@@ -79,56 +77,7 @@ export default async function WorkPage({ params: { locale } }: { params: { local
         <p className="mt-6 text-[18px] text-ink-muted text-pretty">{t('subtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <Link
-            key={p.slug}
-            href={`/${locale}/work/${p.slug}`}
-            className="group block overflow-hidden rounded-3xl border border-line bg-bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-flame/40 hover:shadow-card-hover"
-          >
-            <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${p.palette}`}>
-              {p.cover && p.cover !== '/images/projects/placeholder.jpg' ? (
-                <Image
-                  src={p.cover}
-                  alt={p.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <div className="absolute inset-0 grid-bg opacity-40" />
-              )}
-              <div className="absolute inset-0 flex items-end justify-between p-8">
-                <span className="font-serif italic text-[clamp(32px,5vw,56px)] leading-none text-ink-paper drop-shadow">
-                  {p.title}
-                </span>
-                <ArrowUpRight
-                  className="h-7 w-7 text-ink-paper transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                  strokeWidth={1.5}
-                />
-              </div>
-              <div className="absolute left-8 top-8 flex items-center gap-3 text-[11px] uppercase tracking-wider text-ink-paper/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-flame" />
-                <span>{p.category}</span>
-                <span className="opacity-50">·</span>
-                <span>{p.year}</span>
-              </div>
-            </div>
-            <div className="border-t border-line p-8">
-              <p className="text-[16px] leading-relaxed text-ink-muted text-pretty">{p.summary}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {p.tech.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-line-subtle bg-bg px-3 py-1 font-mono text-[11px] text-ink-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
+      <WorkGrid projects={projects} locale={locale} />
     </section>
   );
 }

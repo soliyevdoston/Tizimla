@@ -79,7 +79,7 @@ async function main() {
       content_uz: 'Restoran tizimi haqida batafsil...',
       content_ru: 'Подробно о системе для ресторана...',
       content_en: 'Details about the restaurant system...',
-      features: ['POS', 'Inventory', 'KDS', 'Reports'],
+      features: ['POS', 'Ombor', 'KDS', 'Hisobotlar'],
       priceFrom: 3000,
       order: 1,
     },
@@ -95,14 +95,14 @@ async function main() {
       content_uz: '...',
       content_ru: '...',
       content_en: '...',
-      features: ['POS', 'Inventory', 'Loyalty', 'CRM'],
+      features: ['POS', 'Ombor', 'Sodiqlik', 'CRM'],
       priceFrom: 2500,
       order: 2,
     },
   ];
 
   for (const s of services) {
-    await prisma.service.upsert({ where: { slug: s.slug }, update: {}, create: s });
+    await prisma.service.upsert({ where: { slug: s.slug }, update: s, create: s });
   }
 
   // ─── FAQs ────────────────────────────────────────────────
@@ -235,7 +235,7 @@ The transition doesn't happen in one day. Our approach: parallel operation → m
       cover: '/images/blog/mvp-erp.jpg',
       category: 'insights',
       tags: ['mvp', 'erp', 'strategy'],
-      author: 'Tizimla Team',
+      author: 'Tizimla jamoasi',
       readingTime: 5,
       published: true,
       publishedAt: new Date('2026-04-01'),
@@ -290,7 +290,7 @@ In 4 weeks we built an MVP: KDS (Kitchen Display System), waiter app, and centra
       cover: '/images/blog/kitchen-digital.jpg',
       category: 'case-study',
       tags: ['case-study', 'restaurant', 'automation'],
-      author: 'Tizimla Team',
+      author: 'Tizimla jamoasi',
       readingTime: 4,
       published: true,
       publishedAt: new Date('2026-03-15'),
@@ -348,7 +348,7 @@ NestJS is an Angular-inspired, TypeScript-first framework. Its module structure 
       cover: '/images/blog/nextjs-nestjs.jpg',
       category: 'tech',
       tags: ['nextjs', 'nestjs', 'typescript', 'stack'],
-      author: 'Tizimla Team',
+      author: 'Tizimla jamoasi',
       readingTime: 6,
       published: true,
       publishedAt: new Date('2026-02-20'),

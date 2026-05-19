@@ -1,9 +1,9 @@
 import Script from 'next/script';
 
 /**
- * Lightweight, GDPR-friendly Plausible analytics.
- * Only renders when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set, so we never ship a stray
- * tracking pixel to staging or local environments.
+ * Yengil, GDPR-ga mos Plausible analitikasi.
+ * Faqat NEXT_PUBLIC_PLAUSIBLE_DOMAIN o'rnatilgan bo'lsa ishlaydi —
+ * staging yoki lokal muhitlarga keraksiz tracking yuborilmaydi.
  */
 export function Analytics() {
   const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;

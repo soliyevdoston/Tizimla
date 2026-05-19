@@ -4,7 +4,6 @@ import { NestFactory, Reflector } from '@nestjs/core';
 import {
   ClassSerializerInterceptor,
   ValidationPipe,
-  VersioningType,
 } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
@@ -42,7 +41,6 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix('v1');
-  app.enableVersioning({ type: VersioningType.URI });
 
   app.useGlobalPipes(
     new ValidationPipe({

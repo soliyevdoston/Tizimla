@@ -19,6 +19,10 @@ import { ContactModule } from './modules/contact/contact.module';
 import { LeadsModule } from './modules/leads/leads.module';
 import { ChatModule } from './modules/chat/chat.module';
 import { BlogModule } from './modules/blog/blog.module';
+import { UploadsModule } from './modules/uploads/uploads.module';
+import { NewsletterModule } from './modules/newsletter/newsletter.module';
+import { SearchModule } from './modules/search/search.module';
+import { WebhooksModule } from './modules/webhooks/webhooks.module';
 
 @Module({
   imports: [
@@ -57,6 +61,10 @@ import { BlogModule } from './modules/blog/blog.module';
     LeadsModule,
     ChatModule,
     BlogModule,
+    UploadsModule,
+    NewsletterModule,
+    SearchModule,
+    WebhooksModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

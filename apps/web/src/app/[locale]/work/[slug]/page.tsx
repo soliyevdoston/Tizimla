@@ -6,6 +6,7 @@ import { ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { locales, type Locale } from '@/i18n';
 import { getProject, getProjects, getProjectSlugs } from '@/lib/projects-data';
 import { projectsApi } from '@/lib/api-client';
+import JsonLd from '@/components/seo/JsonLd';
 
 const PALETTES = [
   'from-flame/30 via-flame/10 to-transparent',
@@ -58,11 +59,28 @@ export async function generateMetadata({
 }: {
   params: { locale: string; slug: string };
 }) {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://tizimla.uz';
   const local = getProject(slug, locale as Locale);
-  if (local) return { title: local.title, description: local.summary };
+  if (local) {
+    const ogImage = `${appUrl}/og?eyebrow=${encodeURIComponent(`WORK · ${local.category}`)}&title=${encodeURIComponent(local.title)}&subtitle=${encodeURIComponent(local.summary)}`;
+    return {
+      title: local.title,
+      description: local.summary,
+      openGraph: { title: local.title, description: local.summary, images: [ogImage] },
+      twitter: { card: 'summary_large_image', title: local.title, description: local.summary, images: [ogImage] },
+    };
+  }
   const api = await getApiProject(slug, locale);
   if (!api) return {};
-  return { title: api.title, description: api.description };
+  const ogImage = api.cover
+    ? api.cover
+    : `${appUrl}/og?eyebrow=${encodeURIComponent(`WORK · ${api.category}`)}&title=${encodeURIComponent(api.title)}&subtitle=${encodeURIComponent(api.description)}`;
+  return {
+    title: api.title,
+    description: api.description,
+    openGraph: { title: api.title, description: api.description, images: [ogImage] },
+    twitter: { card: 'summary_large_image', title: api.title, description: api.description, images: [ogImage] },
+  };
 }
 
 export default async function ProjectDetailPage({
@@ -81,8 +99,19 @@ export default async function ProjectDetailPage({
     const idx = all.findIndex((p) => p.slug === slug);
     const next = all[(idx + 1) % all.length] ?? all[0]!;
 
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://tizimla.uz';
+
     return (
       <article>
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Tizimla', item: appUrl },
+            { '@type': 'ListItem', position: 2, name: 'Work', item: `${appUrl}/${locale}/work` },
+            { '@type': 'ListItem', position: 3, name: local.title, item: `${appUrl}/${locale}/work/${slug}` },
+          ],
+        }} />
         <section className="container-wide pt-32 pb-12 md:pt-44">
           <Link href={`/${locale}/work`} className="inline-flex items-center gap-2 text-[14px] text-ink-muted transition-colors hover:text-flame">
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
@@ -114,7 +143,7 @@ export default async function ProjectDetailPage({
             <Meta label={t('client')} value={local.client} />
             <Meta label={t('year')} value={local.year} />
             <Meta label={t('duration')} value={local.duration} />
-            <Meta label="Stack" value={`${local.tech.length} tech`} />
+            <Meta label="Texnologiyalar" value={`${local.tech.length} ta`} />
           </dl>
         </section>
 
@@ -138,7 +167,7 @@ export default async function ProjectDetailPage({
         </section>
 
         <section className="container-wide pb-24">
-          <h2 className="mb-6 font-serif text-h3 text-ink-paper">Tech stack</h2>
+          <h2 className="mb-6 font-serif text-h3 text-ink-paper">Texnologik stek</h2>
           <div className="flex flex-wrap gap-2">
             {local.tech.map((tech) => (
               <span key={tech} className="rounded-full border border-line bg-bg-card px-4 py-2 font-mono text-[13px] text-ink-base">{tech}</span>
@@ -211,7 +240,7 @@ export default async function ProjectDetailPage({
             {api.client && <Meta label={t('client')} value={api.client} />}
             <Meta label={t('year')} value={String(api.year)} />
             {api.duration && <Meta label={t('duration')} value={api.duration} />}
-            <Meta label="Stack" value={`${api.techStack.length} tech`} />
+            <Meta label="Texnologiyalar" value={`${api.techStack.length} ta`} />
           </dl>
         </section>
       )}
@@ -225,7 +254,7 @@ export default async function ProjectDetailPage({
       )}
 
       <section className="container-wide pb-24">
-        <h2 className="mb-6 font-serif text-h3 text-ink-paper">Tech stack</h2>
+        <h2 className="mb-6 font-serif text-h3 text-ink-paper">Texnologik stek</h2>
         <div className="flex flex-wrap gap-2">
           {api.techStack.map((tech) => (
             <span key={tech} className="rounded-full border border-line bg-bg-card px-4 py-2 font-mono text-[13px] text-ink-base">{tech}</span>

@@ -24,6 +24,11 @@ export class LeadsService {
       },
     });
 
+    // Timeline uchun CREATED event
+    await this.prisma.leadEvent.create({
+      data: { leadId: lead.id, type: 'CREATED', toValue: lead.source },
+    });
+
     this.logger.log(`New lead captured: ${lead.id} (${lead.phone})`);
 
     void this.telegram.notifyManagerOfLead(lead);

@@ -41,7 +41,7 @@ export function CookieConsent() {
               <p className="font-serif text-[18px] italic text-ink-paper">{t('title')}</p>
               <p className="mt-1 text-[13px] text-ink-muted">
                 {t('body')}{' '}
-                <Link href="/legal/privacy" className="underline hover:text-flame">
+                <Link href="/privacy" className="underline hover:text-flame">
                   →
                 </Link>
               </p>
@@ -57,7 +57,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => decide('all')}
-                className="flex-1 rounded-full bg-flame px-5 py-2.5 text-[13px] font-medium text-bg transition-transform hover:-translate-y-0.5 md:flex-none"
+                className="flex-1 rounded-full bg-flame px-5 py-2.5 text-[13px] font-medium text-ink-paper transition-transform hover:-translate-y-0.5 md:flex-none"
               >
                 {t('accept')}
               </button>

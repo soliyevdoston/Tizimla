@@ -8,6 +8,6 @@ export default createMiddleware({
 });
 
 export const config = {
-  // Skip i18n routing for admin, OG image, API routes, Next internals, and static files
+  // i18n marshrutlashni admin, OG rasm, API, Next ichki marshrutlari va statik fayllar uchun o'tkazib yuborish
   matcher: ['/((?!admin|og|api|_next|_vercel|.*\\..*).*)'],
 };

@@ -24,6 +24,15 @@ export class TelegramService implements OnModuleInit {
     this.logger.log('Telegram bot initialized');
   }
 
+  async sendMessage(chatId: number | string, text: string): Promise<void> {
+    if (!this.bot) return;
+    try {
+      await this.bot.telegram.sendMessage(chatId, text);
+    } catch (err) {
+      this.logger.error(`Telegram sendMessage failed: ${(err as Error).message}`);
+    }
+  }
+
   async notifyManagerOfLead(lead: Lead): Promise<void> {
     if (!this.bot || !this.managerChatId) return;
 

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tizimla — Yangi rang yo'nalishlari</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0A0A0A;
+      color: #ECE5D3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 48px 24px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 44px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #A19686;
+      margin-bottom: 48px;
+      font-size: 15px;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      border-radius: 24px;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .hero {
+      padding: 40px 32px 32px;
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+    }
+    .pick {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      padding: 5px 11px;
+      border-radius: 8px;
+      z-index: 2;
+    }
+    .name {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .vibe {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .body {
+      padding: 28px 32px 32px;
+    }
+    .hex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+    .swatch-chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ui {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: filter .2s, transform .2s;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .quote {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    .stat-row {
+      display: flex;
+      gap: 12px;
+    }
+    .stat {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Yangi yo'nalishlar</h1>
+    <p class="sub">Bu safar — butunlay boshqacha yondashuvlar. Ilgari sinab ko'rgan teal, navy, oxblood emas. Har biri o'z falsafasi bilan.</p>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const palettes = [
+      {
+        code: 'B1',
+        name: "Pure carbon",
+        vibe: 'RANGSIZ. Faqat qora + cream. Maksimal minimalism.',
+        philosophy: 'Tom Ford, Bottega Veneta, Yohji Yamamoto. "Bizning ishimiz - bizning ranklarimiz" pozitsiyasi.',
+        bg: '#0A0A0A',
+        primary: '#1A1A1A',
+        accent: '#F5EDD8',
+        accentDeep: '#A19686',
+        ink: '#F5EDD8',
+        accentText: '#0A0A0A',
+      },
+      {
+        code: 'B2',
+        name: "Espresso + cognac",
+        vibe: "Iliq, chuqur, ho'l charm va viski",
+        philosophy: "Vintage erkak klubi, eski usta-hunarmand. Iliq tonalda chuqur lik.",
+        bg: '#0F0907',
+        primary: '#1F1410',
+        accent: '#A56A3A',
+        accentDeep: '#7A4D2A',
+        ink: '#EDE2D0',
+        accentText: '#0F0907',
+      },
+      {
+        code: 'B3',
+        name: "Charcoal + Klein blue",
+        vibe: 'Galereya, Yves Klein International Blue',
+        philosophy: 'Zamonaviy san\'at galereyasi. Klein\'ning IKB — psixologik portle yo\'nalish.',
+        bg: '#0E0E12',
+        primary: '#18181F',
+        accent: '#3457D5',
+        accentDeep: '#1E3A8A',
+        ink: '#ECEAE5',
+        accentText: '#FFFFFF',
+      },
+      {
+        code: 'B4',
+        name: "Obsidian + warm bone",
+        vibe: 'Yapon vabi-sabi. Tabiiy minimalism.',
+        philosophy: "MUJI, Apple, Yohji. Toza qora + iliq suyak ranklar.",
+        bg: '#0C0C0C',
+        primary: '#1C1C1A',
+        accent: '#E0D5B8',
+        accentDeep: '#B8A77F',
+        ink: '#E8E0CB',
+        accentText: '#0C0C0C',
+      },
+      {
+        code: 'B5',
+        name: "Aubergine deep",
+        vibe: "Sirli, kreativ, lyuks (Cadbury, Asprey)",
+        philosophy: "Binafsha + qora. Ijodkorlik + nufuz. Tipik yo'nalishlardan ajralib turadi.",
+        bg: '#0F0815',
+        primary: '#1F1029',
+        accent: '#7A4D8E',
+        accentDeep: '#4A2D5C',
+        ink: '#E8E0D0',
+        accentText: '#FFFFFF',
+      },
+      {
+        code: 'B6',
+        name: "Anthracite + brass",
+        vibe: 'Sanoat premium, mexanika ustaxonasi',
+        philosophy: "Patek Philippe ichki dunyosi. To'q po'lat + yog'och + sariq mis.",
+        bg: '#101012',
+        primary: '#1C1C1F',
+        accent: '#B8924A',
+        accentDeep: '#8B6E32',
+        ink: '#EDE5D2',
+        accentText: '#101012',
+      },
+      {
+        code: 'B7',
+        name: "Forest + sand",
+        vibe: 'Tabiat + organic, britan tarmoq',
+        philosophy: "Royal park, Burberry. Deep moss + warm sand. Tinch ammo dadil.",
+        bg: '#0A100C',
+        primary: '#13201A',
+        accent: '#C9A674',
+        accentDeep: '#8E7448',
+        ink: '#EDE8D5',
+        accentText: '#0A100C',
+      },
+      {
+        code: 'B8',
+        name: "Pure ink + crimson",
+        vibe: 'Editorial: NYT, The New Yorker',
+        philosophy: "Sof qora + bir tomchi haqiqiy qizil. Editorial gazeta uslubi — zo'r o'qiladi.",
+        bg: '#0A0A0A',
+        primary: '#161616',
+        accent: '#A52837',
+        accentDeep: '#7A1A26',
+        ink: '#F0EAD8',
+        accentText: '#FFFFFF',
+      },
+    ];
+
+    const grid = document.getElementById('grid');
+    for (const p of palettes) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <div class="hero" style="background: linear-gradient(135deg, ${p.bg} 0%, ${p.primary} 100%); color: ${p.ink};">
+          <span class="pick">${p.code}</span>
+          <div class="name">${p.name}</div>
+          <div class="vibe">${p.vibe}</div>
+
+          <span class="badge" style="background: ${p.accent}1f; color: ${p.accent}; border: 1px solid ${p.accent}40;">
+            <span class="dot" style="background: ${p.accent};"></span>
+            Loyihalar qabul qilinmoqda
+          </span>
+        </div>
+
+        <div class="body" style="background: ${p.bg}; color: ${p.ink};">
+          <p style="font-size: 12px; opacity: 0.65; line-height: 1.5; margin-bottom: 18px;">${p.philosophy}</p>
+
+          <div class="hex-row" style="color:${p.ink};">
+            <span class="swatch-chip" style="background:${p.bg}"></span>${p.bg}
+            <span class="swatch-chip" style="background:${p.primary}; margin-left:6px;"></span>${p.primary}
+            <span class="swatch-chip" style="background:${p.accent}; margin-left:6px;"></span>${p.accent}
+          </div>
+
+          <div class="ui">
+            <button class="btn" style="background:${p.accent}; color:${p.accentText};">
+              Ishlarimiz →
+            </button>
+
+            <div class="quote" style="color:${p.ink};">
+              Sistemalar quramiz —
+              <em style="color:${p.accent}">muammolarni hal qilamiz.</em>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat" style="background:${p.primary}; border-left: 3px solid ${p.accent};">
+                <div class="stat-val" style="color:${p.accent};">+40%</div>
+                <div class="stat-lbl" style="color:${p.ink};">Daromad</div>
+              </div>
+              <div class="stat" style="background:${p.primary}; border-left: 3px solid ${p.accentDeep};">
+                <div class="stat-val" style="color:${p.ink};">9.2/10</div>
+                <div class="stat-lbl" style="color:${p.ink};">Mijoz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    }
+  </script>
+</body>
+</html>

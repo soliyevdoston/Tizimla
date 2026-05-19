@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, MessageCircle, Sparkles } from 'lucide-react';
 import { chatApi } from '@/lib/api-client';
+import { track } from '@/lib/track';
 
 type Role = 'user' | 'bot';
 type Message = { role: Role; content: string; time: number };
@@ -31,7 +32,7 @@ export function ChatWidget() {
   const [sessionId] = useState<string>(() => getOrCreateSessionId());
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Initial greeting
+  // Boshlang'ich salomlashish
   useEffect(() => {
     if (open && messages.length === 0) {
       setTyping(true);
@@ -118,10 +119,15 @@ export function ChatWidget() {
       {/* FAB */}
       <motion.button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setOpen((v) => {
+            if (!v) track('Chat Opened');
+            return !v;
+          });
+        }}
         className="fixed bottom-6 right-6 z-[900] grid h-14 w-14 place-items-center rounded-full bg-flame text-bg shadow-flame transition-transform hover:scale-105 active:scale-95 md:bottom-8 md:right-8 md:h-16 md:w-16"
         animate={{ scale: open ? 0.9 : 1 }}
-        aria-label="Open chat"
+        aria-label="Chatni ochish"
       >
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
@@ -165,7 +171,7 @@ export function ChatWidget() {
             transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
             className="fixed inset-x-4 bottom-24 z-[900] flex h-[min(620px,80vh)] flex-col overflow-hidden rounded-3xl border border-line bg-bg-raised shadow-2xl md:bottom-28 md:right-8 md:left-auto md:w-[400px]"
             role="dialog"
-            aria-label="Chat"
+            aria-label="Suhbat"
           >
             {/* Header */}
             <div className="flex items-center gap-3 bg-flame px-5 py-4 text-bg">
@@ -183,7 +189,7 @@ export function ChatWidget() {
                 type="button"
                 onClick={() => setOpen(false)}
                 className="grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-bg/20"
-                aria-label="Close chat"
+                aria-label="Yopish"
               >
                 <X className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -259,7 +265,7 @@ export function ChatWidget() {
                   type="submit"
                   disabled={!input.trim() || typing}
                   className="grid h-9 w-9 place-items-center rounded-full bg-flame text-bg transition-colors disabled:opacity-40"
-                  aria-label="Send"
+                  aria-label="Yuborish"
                 >
                   <Send className="h-4 w-4" strokeWidth={2} />
                 </button>

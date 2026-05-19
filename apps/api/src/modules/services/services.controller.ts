@@ -5,6 +5,7 @@ import {
 import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../common/decorators/public.decorator';
+import { CacheControl } from '../../common/decorators/cache-control.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { ServicesService } from './services.service';
@@ -17,6 +18,7 @@ export class ServicesController {
 
   @Public()
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @CacheControl(600)
   @Get()
   @ApiOperation({ summary: 'List published services' })
   findAll(@Query('locale') locale: 'uz' | 'ru' | 'en' = 'uz') {
@@ -24,6 +26,7 @@ export class ServicesController {
   }
 
   @Public()
+  @CacheControl(900)
   @Get(':slug')
   @ApiOperation({ summary: 'Get service by slug' })
   findOne(

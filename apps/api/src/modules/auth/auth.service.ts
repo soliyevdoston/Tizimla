@@ -23,6 +23,19 @@ export class AuthService {
     return user;
   }
 
+  async changePassword(userId: string, currentPassword: string, newPassword: string) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) throw new UnauthorizedException('Foydalanuvchi topilmadi');
+
+    const ok = await bcrypt.compare(currentPassword, user.password);
+    if (!ok) throw new UnauthorizedException('Joriy parol noto\'g\'ri');
+
+    const hash = await bcrypt.hash(newPassword, 10);
+    await this.prisma.user.update({ where: { id: userId }, data: { password: hash } });
+
+    return { ok: true };
+  }
+
   async login(user: User) {
     const payload: JwtPayload = { sub: user.id, email: user.email, role: user.role };
 

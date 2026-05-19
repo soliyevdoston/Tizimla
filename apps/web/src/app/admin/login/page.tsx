@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
     setError(null);
     try {
       const res = await apiClient.post<any, any>('/auth/login', data);
-      // The transform interceptor returns `data`, so axios receives the unwrapped payload.
+      // Transform interceptor `data`ni qaytaradi — axios ochilgan payloadni oladi
       const accessToken = res?.accessToken ?? res?.data?.accessToken;
       const refreshToken = res?.refreshToken ?? res?.data?.refreshToken;
       if (!accessToken) throw new Error('No token returned');
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
         <span className="grid h-12 w-12 place-items-center rounded-full bg-flame/10 text-flame">
           <Lock className="h-5 w-5" strokeWidth={1.5} />
         </span>
-        <h1 className="mt-6 font-serif text-h2 text-ink-paper">Admin login</h1>
+        <h1 className="mt-6 font-serif text-h2 text-ink-paper">Tizimga kirish</h1>
         <p className="mt-2 text-[14px] text-ink-muted">Tizimla boshqaruv paneli.</p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-4">
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
             disabled={isSubmitting}
             className="btn-flame group mt-4 disabled:opacity-60"
           >
-            {isSubmitting ? 'Logging in...' : 'Log in'}
+            {isSubmitting ? 'Kirilmoqda...' : 'Kirish'}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </button>
         </form>

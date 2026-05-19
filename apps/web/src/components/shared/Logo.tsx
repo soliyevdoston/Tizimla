@@ -8,8 +8,8 @@ type LogoProps = {
 };
 
 /**
- * Tizimla wordmark — italic serif + concentric circle mark with flame center.
- * Matches the visual identity established in the standalone HTML reference.
+ * Tizimla logotipi — kursiv serif + alanga markazli konsentrik aylanalar belgisi.
+ * Standalone HTML referensiyada aniqlangan vizual identifikatsiyaga mos keladi.
  */
 export function Logo({ href = '/', size = 'md', className }: LogoProps) {
   const dims = {
@@ -36,7 +36,7 @@ export function Logo({ href = '/', size = 'md', className }: LogoProps) {
           strokeWidth="1.5"
           opacity="0.55"
         />
-        <circle cx="16" cy="16" r={dims.dot} fill="#FF5A35" className="animate-pulse-ring" />
+        <circle cx="16" cy="16" r={dims.dot} fill="#A56A3A" className="animate-pulse-ring" />
       </svg>
       <span
         className={cn(

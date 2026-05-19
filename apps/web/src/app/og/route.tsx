@@ -3,8 +3,8 @@ import type { NextRequest } from 'next/server';
 
 export const runtime = 'edge';
 
-const BG = '#100E0B';
-const FLAME = '#FF5A35';
+const BG = '#0F0907';
+const FLAME = '#A56A3A';
 const PAPER = '#ECE5D3';
 const MUTED = '#A19686';
 

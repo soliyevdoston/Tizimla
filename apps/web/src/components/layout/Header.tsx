@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { LangSwitcher } from './LangSwitcher';
+import SearchTrigger from '@/components/search/SearchTrigger';
 import { cn } from '@/lib/utils';
 
 export function Header() {
@@ -31,10 +32,14 @@ export function Header() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-line-subtle bg-bg/80 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
+          ? 'bg-bg/85 backdrop-blur-xl'
+          : 'bg-transparent',
       )}
     >
+      {/* Yumshoq pastki chiziq scroll holatda */}
+      {scrolled && (
+        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-flame/30 to-transparent" />
+      )}
       <div className="container-wide flex h-[72px] items-center justify-between">
         <Logo size="md" />
 
@@ -50,7 +55,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <SearchTrigger />
           <LangSwitcher />
           <Link
             href="/contact"

@@ -1,0 +1,16 @@
+**/.git
+**/.next
+**/node_modules
+**/.turbo
+**/dist
+**/build
+**/coverage
+**/.env
+**/.env.local
+**/*.log
+**/*.md
+**/.DS_Store
+**/test-results
+**/playwright-report
+apps/web/e2e
+.github

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { adminProjectsApi } from '@/lib/admin-client';
 import { cn } from '@/lib/utils';
 import {
@@ -77,7 +78,7 @@ export default function AdminProjectsPage() {
     adminProjectsApi
       .list()
       .then((res) => {
-        const items = res?.data ?? res ?? [];
+        const items = res ?? [];
         setProjects(Array.isArray(items) ? items : []);
         setLoading(false);
       })
@@ -95,13 +96,14 @@ export default function AdminProjectsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this project?')) return;
+    if (!window.confirm("Loyihani o'chirishni tasdiqlaysizmi?")) return;
     setDeleting(id);
     try {
       await adminProjectsApi.delete(id);
       setProjects((prev) => prev.filter((p) => p.id !== id));
+      toast.success('Loyiha o\'chirildi');
     } catch {
-      // noop
+      toast.error('O\'chirib bo\'lmadi');
     } finally {
       setDeleting(null);
     }
@@ -119,8 +121,9 @@ export default function AdminProjectsPage() {
       setForm(EMPTY_FORM);
       setTechInput('');
       load();
-    } catch {
-      // noop
+      toast.success("Loyiha yaratildi");
+    } catch (err) {
+      toast.error((err as { message?: string })?.message ?? "Yaratib bo'lmadi");
     } finally {
       setSaving(false);
     }
@@ -145,7 +148,7 @@ export default function AdminProjectsPage() {
     <div className="mx-auto max-w-6xl">
       <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-serif text-h1 text-ink-paper">Projects</h1>
+          <h1 className="font-serif text-h1 text-ink-paper">Loyihalar</h1>
           <p className="mt-2 text-[15px] text-ink-muted">
             {projects.length} ta loyiha · {projects.filter((p) => p.published).length} ta chop etilgan
           </p>
@@ -160,7 +163,7 @@ export default function AdminProjectsPage() {
         </button>
       </header>
 
-      {/* Create form */}
+      {/* Yaratish formasi */}
       {showForm && (
         <form
           onSubmit={handleCreate}
@@ -169,7 +172,7 @@ export default function AdminProjectsPage() {
           <h2 className="font-serif text-h3 italic text-ink-paper">Yangi loyiha</h2>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {/* Slug & category */}
+            {/* Slug va kategoriya */}
             <div className="flex flex-col gap-1">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Slug</label>
               <input
@@ -191,7 +194,7 @@ export default function AdminProjectsPage() {
               />
             </div>
 
-            {/* Titles */}
+            {/* Sarlavhalar */}
             <div className="flex flex-col gap-1">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Sarlavha (UZ)</label>
               <input required value={form.title_uz} onChange={(e) => setForm((f) => ({ ...f, title_uz: e.target.value }))} className="admin-input" />
@@ -205,7 +208,7 @@ export default function AdminProjectsPage() {
               <input required value={form.title_en} onChange={(e) => setForm((f) => ({ ...f, title_en: e.target.value }))} className="admin-input" />
             </div>
 
-            {/* Descriptions */}
+            {/* Tavsiflar */}
             <div className="flex flex-col gap-1 md:col-span-2">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Tavsif (UZ)</label>
               <input required value={form.description_uz} onChange={(e) => setForm((f) => ({ ...f, description_uz: e.target.value }))} className="admin-input" />
@@ -219,7 +222,7 @@ export default function AdminProjectsPage() {
               <input required value={form.description_en} onChange={(e) => setForm((f) => ({ ...f, description_en: e.target.value }))} className="admin-input" />
             </div>
 
-            {/* Content */}
+            {/* Kontent */}
             <div className="flex flex-col gap-1 md:col-span-2">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Kontent (UZ) — Markdown</label>
               <textarea rows={4} value={form.content_uz} onChange={(e) => setForm((f) => ({ ...f, content_uz: e.target.value }))} className="admin-input resize-none" />
@@ -233,7 +236,7 @@ export default function AdminProjectsPage() {
               <textarea rows={4} value={form.content_en} onChange={(e) => setForm((f) => ({ ...f, content_en: e.target.value }))} className="admin-input resize-none" />
             </div>
 
-            {/* Cover & year */}
+            {/* Asosiy rasm va yil */}
             <div className="flex flex-col gap-1">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Cover URL</label>
               <input value={form.cover} onChange={(e) => setForm((f) => ({ ...f, cover: e.target.value }))} className="admin-input" />
@@ -243,7 +246,7 @@ export default function AdminProjectsPage() {
               <input type="number" value={form.year} onChange={(e) => setForm((f) => ({ ...f, year: Number(e.target.value) }))} className="admin-input" />
             </div>
 
-            {/* Tech stack */}
+            {/* Texnologiyalar */}
             <div className="flex flex-col gap-2 md:col-span-2">
               <label className="text-[11px] uppercase tracking-wider text-ink-dim">Tech stack (Enter yoki vergul bilan qo'shing)</label>
               <input
@@ -267,7 +270,7 @@ export default function AdminProjectsPage() {
               )}
             </div>
 
-            {/* Toggles */}
+            {/* O'tkazgichlar */}
             <div className="flex items-center gap-6">
               <label className="flex items-center gap-2 cursor-pointer text-[14px] text-ink-muted">
                 <input
@@ -285,7 +288,7 @@ export default function AdminProjectsPage() {
                   onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))}
                   className="accent-flame"
                 />
-                Featured
+                Tanlangan
               </label>
             </div>
           </div>
@@ -301,12 +304,16 @@ export default function AdminProjectsPage() {
         </form>
       )}
 
-      {/* Table */}
+      {/* Jadval */}
       {loading ? (
-        <p className="text-ink-muted">Loading...</p>
+        <div className="space-y-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="h-16 skeleton rounded-2xl" />
+          ))}
+        </div>
       ) : projects.length === 0 ? (
         <div className="rounded-3xl border border-line bg-bg-raised p-16 text-center">
-          <p className="font-serif text-h3 italic text-ink-paper">No projects yet.</p>
+          <p className="font-serif text-h3 italic text-ink-paper">Hali loyiha yo'q</p>
         </div>
       ) : (
         <div className="overflow-hidden rounded-3xl border border-line bg-bg-card">

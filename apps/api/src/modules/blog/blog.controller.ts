@@ -18,6 +18,7 @@ import { UpsertPostDto } from './dto/upsert-post.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { Public } from '../../common/decorators/public.decorator';
+import { CacheControl } from '../../common/decorators/cache-control.decorator';
 
 @ApiTags('blog')
 @Controller('blog')
@@ -25,12 +26,14 @@ export class BlogController {
   constructor(private readonly blogService: BlogService) {}
 
   @Public()
+  @CacheControl(300)
   @Get()
   findAll(@Query() query: QueryPostsDto) {
     return this.blogService.findAll(query);
   }
 
   @Public()
+  @CacheControl(600)
   @Get(':slug')
   findOne(
     @Param('slug') slug: string,
